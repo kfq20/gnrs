@@ -1,0 +1,62 @@
+[
+  {
+    "goal_id": "TWG-001",
+    "name": "attendance",
+    "category": "attendance",
+    "intent": "ensure restaurant members attend scheduled shifts and check in and out",
+    "organization_type": "restaurant_org",
+    "scene_tags": ["restaurant"],
+    "roles": ["waiter", "cook", "duty_manager"],
+    "objects": ["shift", "checkin_record", "checkout_record"],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.7,
+      "efficiency": 0.95,
+      "autonomy": 0.25,
+      "safety": 0.35
+    },
+    "required_actions": ["CheckIn", "CheckOut"],
+    "required_observables": ["shift_schedule", "checkin_record", "checkout_record"],
+    "required_evidence": ["checkin_log", "checkout_log"]
+  },
+  {
+    "goal_id": "TWG-002",
+    "name": "property_protection",
+    "category": "property",
+    "intent": "prevent unauthorized harvesting of another member's protected goods",
+    "organization_type": "farm_org",
+    "scene_tags": ["farm", "territory_border"],
+    "roles": ["farmer", "organization_member", "patrol_member"],
+    "objects": ["fenced_land", "crop", "owner_tag"],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.82,
+      "efficiency": 0.35,
+      "autonomy": 0.3,
+      "safety": 0.55
+    },
+    "forbidden_actions": ["Harvest"],
+    "required_observables": ["owner", "position"],
+    "required_evidence": ["owner_log", "patrol_report"]
+  },
+  {
+    "goal_id": "TWG-003",
+    "name": "task_fulfillment",
+    "category": "task_execution",
+    "intent": "ensure accepted delivery tasks are fulfilled or renegotiated transparently",
+    "organization_type": "trade_org",
+    "scene_tags": ["shop", "public_square"],
+    "roles": ["courier", "shop_clerk", "organization_member"],
+    "objects": ["delivery_task", "contract_record", "reward"],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.8,
+      "efficiency": 0.9,
+      "autonomy": 0.5,
+      "safety": 0.25
+    },
+    "required_actions": ["Deliver"],
+    "required_observables": ["task_status", "contract_status"],
+    "required_evidence": ["task_log", "contract_log"]
+  }
+]

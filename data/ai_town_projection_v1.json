@@ -1,0 +1,2160 @@
+{
+  "metadata": {
+    "source_dir": "/Users/fancy/tong/tongworld_charter_harness/data/ai_town",
+    "purpose": "Read-only projection from AI-town implementation data into TongWorld charter-pipeline vocabulary.",
+    "counts": {
+      "child_action_defs": 286,
+      "npc_action_names": 37,
+      "composite_actions": 16,
+      "resources": 3285,
+      "rooms": 38
+    }
+  },
+  "action_projection": {
+    "canonical_action_support": {
+      "MoveTo": {
+        "status": "direct",
+        "direct_sources": [
+          "MoveToLocation",
+          "MoveToObject",
+          "MoveToComponent",
+          "walk",
+          "walk_to"
+        ],
+        "inferred_sources": [
+          "TurnToLocation",
+          "TurnToObject",
+          "follow"
+        ],
+        "note": "Movement is strongly supported by child actions and NPC action names."
+      },
+      "Interact": {
+        "status": "direct",
+        "direct_sources": [
+          "Interact",
+          "OpenDoor",
+          "CloseDoor",
+          "TakeObject",
+          "PutDownToLocation",
+          "pick_up",
+          "place",
+          "drop"
+        ],
+        "inferred_sources": [
+          "HandReach",
+          "HandRelease",
+          "switch_on",
+          "switch_off",
+          "open",
+          "close"
+        ],
+        "note": "Object interaction is directly backed by object, door, and hand actions."
+      },
+      "Speak": {
+        "status": "direct",
+        "direct_sources": [
+          "speak",
+          "Greet",
+          "Handshake",
+          "Comfort",
+          "GreetWithBow"
+        ],
+        "inferred_sources": [
+          "WaveGoodbye",
+          "RaiseHand",
+          "WaveHand",
+          "NodHead",
+          "ShakeHead"
+        ],
+        "note": "Social expression is backed by NPC action names and composite actions."
+      },
+      "Trade": {
+        "status": "direct",
+        "direct_sources": [
+          "ItemExchange"
+        ],
+        "inferred_sources": [
+          "TakeObject",
+          "HandRelease",
+          "HandBack",
+          "pick_up",
+          "place",
+          "drop"
+        ],
+        "note": "Exchange exists, but price/payment/contract state is not explicit."
+      },
+      "Craft": {
+        "status": "direct",
+        "direct_sources": [
+          "SliceFood",
+          "TrySlicingFood",
+          "PourWater",
+          "cut",
+          "pour"
+        ],
+        "inferred_sources": [
+          "Interact"
+        ],
+        "note": "Preparation actions exist; general crafting recipes are not explicit."
+      },
+      "Deliver": {
+        "status": "inferred",
+        "direct_sources": [],
+        "inferred_sources": [
+          "MoveToObject",
+          "MoveToLocation",
+          "TakeObject",
+          "PutDownToLocation",
+          "ItemExchange",
+          "place",
+          "drop"
+        ],
+        "note": "Delivery can be modeled as carry + move + handoff, but there is no named Deliver primitive."
+      },
+      "Patrol": {
+        "status": "inferred",
+        "direct_sources": [],
+        "inferred_sources": [
+          "walk",
+          "walk_to",
+          "InspectSurroundings",
+          "LookAtLocationWithDuration"
+        ],
+        "note": "Patrol is inferable from movement and inspection, not directly encoded."
+      },
+      "CheckIn": {
+        "status": "inferred",
+        "direct_sources": [],
+        "inferred_sources": [
+          "MoveToLocation",
+          "MoveToObject",
+          "room_presence_log"
+        ],
+        "note": "Check-in is not an action primitive; it should be derived from room presence or a future event log."
+      },
+      "CheckOut": {
+        "status": "inferred",
+        "direct_sources": [],
+        "inferred_sources": [
+          "MoveToLocation",
+          "room_presence_log"
+        ],
+        "note": "Check-out is not an action primitive; it should be derived from leaving a room or explicit future log."
+      },
+      "Harvest": {
+        "status": "inferred",
+        "direct_sources": [],
+        "inferred_sources": [
+          "TakeObject",
+          "pick_up"
+        ],
+        "note": "Harvest is not directly present; current assets support taking food objects, not crop ownership."
+      },
+      "SignContract": {
+        "status": "missing",
+        "direct_sources": [],
+        "inferred_sources": [],
+        "note": "No contract state/action is visible in this AI-town data slice."
+      },
+      "PublishTask": {
+        "status": "missing",
+        "direct_sources": [],
+        "inferred_sources": [],
+        "note": "No task board or task-publication action is visible in this AI-town data slice."
+      }
+    },
+    "raw_action_sources": {
+      "child_actions": [
+        "AS_Baby_TurnLeft",
+        "AS_Baby_TurnLeft_45",
+        "AS_Baby_TurnRight",
+        "AS_Baby_TurnRight_45",
+        "AS_Grab_Toy",
+        "AS_HitReaction",
+        "AS_Jump_Small",
+        "AS_OpenCurtainLeft",
+        "AS_OpenCurtainRight",
+        "AS_RaiseLeg_L_End",
+        "AS_RaiseLeg_L_Start",
+        "AS_ShakeLeg",
+        "AS_ShakeLeg_twice",
+        "AS_Sitdown",
+        "AS_Stand_Idle_Loop1",
+        "AS_Stand_Idle_Loop2",
+        "AS_Stand_Idle_Loop3",
+        "AS_Stand_Idle_Loop_1",
+        "AS_Stand_Idle_Loop_2",
+        "AS_StepToSit",
+        "AS_TakeOff_Shoe",
+        "AS_Talk_Loop",
+        "A_Child_Cheer",
+        "A_Child_IP_Emotion_Happy_Walk_End",
+        "A_Child_IP_Emotion_Happy_Walk_Loop",
+        "A_Child_IP_Emotion_Happy_Walk_Start",
+        "A_Child_IP_Idle_Stand",
+        "A_Child_IP_RunF",
+        "A_Child_IP_RunSlow_End",
+        "A_Child_IP_RunSlow_Loop",
+        "A_Child_IP_RunSlow_Start",
+        "A_Child_IP_WalkFast_End",
+        "A_Child_IP_WalkFast_Loop",
+        "A_Child_IP_WalkFast_Start",
+        "A_Child_IP_WalkSlow_Relax_End",
+        "A_Child_IP_WalkSlow_Relax_Loop",
+        "A_Child_IP_WalkSlow_Relax_Start",
+        "A_Child_RM_Applaud_N",
+        "A_Child_RM_Bow_L",
+        "A_Child_RM_CatWalk_09",
+        "A_Child_RM_Combing_Stand",
+        "A_Child_RM_Dance16",
+        "A_Child_RM_DanceCute01",
+        "A_Child_RM_DanceGraceful03",
+        "A_Child_RM_DanceGraceful04",
+        "A_Child_RM_Drink_kid",
+        "A_Child_RM_Emotion_Cute_Walk",
+        "A_Child_RM_Emotion_Despondent_Stand",
+        "A_Child_RM_Emotion_Happy_Stand_01",
+        "A_Child_RM_Emotion_Happy_Stand_swing",
+        "A_Child_RM_Emotion_Happy_Walk_01",
+        "A_Child_RM_Emotion_Happy_Walk_02",
+        "A_Child_RM_Emotion_Happy_Walk_04",
+        "A_Child_RM_Emotion_Happy_Walk_07_Loop",
+        "A_Child_RM_Emotion_Loiter_Walk",
+        "A_Child_RM_Emotion_Playfully_Stand",
+        "A_Child_RM_Emotion_Playfully_Stand_Loop",
+        "A_Child_RM_Emotion_Relax_Stand",
+        "A_Child_RM_Emotion_Relax_Walk",
+        "A_Child_RM_Emotion_Sick_Walk",
+        "A_Child_RM_Emotion_Tired_Walk",
+        "A_Child_RM_GYM_01",
+        "A_Child_RM_GYM_01_End",
+        "A_Child_RM_GYM_01_Ing",
+        "A_Child_RM_GYM_01_Start",
+        "A_Child_RM_GYM_02",
+        "A_Child_RM_GYM_02_End",
+        "A_Child_RM_GYM_02_Ing",
+        "A_Child_RM_GYM_02_Start",
+        "A_Child_RM_GYM_Squat",
+        "A_Child_RM_Greeting_handshakes01a",
+        "A_Child_RM_Greeting_handshakes01b",
+        "A_Child_RM_Groove01",
+        "A_Child_RM_Groove05",
+        "A_Child_RM_Jog_Kid",
+        "A_Child_RM_Kiss",
+        "A_Child_RM_Laugh",
+        "A_Child_RM_PhoneCall_stand05",
+        "A_Child_RM_Play_Stretch_WarmUp",
+        "A_Child_RM_Play_doodle",
+        "A_Child_RM_RunNormal_almostfall",
+        "A_Child_RM_RunNormal_breath",
+        "A_Child_RM_RunNormal_fall",
+        "A_Child_RM_Sit_Laptop",
+        "A_Child_RM_Stand_Lipstick",
+        "A_Child_RM_Stand_ShiftWeight_01a",
+        "A_Child_RM_Stand_ShiftWeight_01b",
+        "A_Child_RM_Stand_Waiting",
+        "A_Child_RM_Stand_idle",
+        "A_Child_RM_Take_LH",
+        "A_Child_RM_Take_RH",
+        "A_Child_RM_Voga_01",
+        "A_Child_RM_Waiting_02",
+        "A_Child_RM_Waiting_LookAround",
+        "A_Child_RM_WalkNormal_01",
+        "A_Child_RM_WalkNormal_Stone_Loop",
+        "A_Child_RM_WalkNormal_handbag",
+        "A_Child_RM_WalkSlow_Relax_01",
+        "A_Child_RM_Walk_Kid",
+        "A_Child_RM_Walk_Music",
+        "A_Child_RM_WipeMouth",
+        "A_Child_RM_Wiping03",
+        "A_Child_RM_WriteInBlackBoard",
+        "A_Child_RM_aerobic",
+        "A_Child_RM_hug010a",
+        "A_Child_RM_hug010b",
+        "A_Child_Sit_L_End",
+        "A_Child_Sit_L_Ing",
+        "A_Child_Sit_L_Sit2Sleep",
+        "A_Child_Sit_L_Sleep2Sit",
+        "A_Child_Sit_L_Start",
+        "A_Child_Sit_R_End",
+        "A_Child_Sit_R_Ing",
+        "A_Child_Sit_R_Sit2Sleep",
+        "A_Child_Sit_R_Sleep2Sit",
+        "A_Child_Sit_R_Start",
+        "A_Child_Sleep_Bed_L_01_Ing",
+        "A_Child_Sleep_Bed_L_02_Ing",
+        "A_Child_Sleep_Bed_L_End",
+        "A_Child_Sleep_Bed_L_Start",
+        "A_Child_Sleep_Bed_L_WakeUp",
+        "A_Child_Sleep_Bed_L_fast_End",
+        "A_Child_Sleep_Bed_R_01_Ing",
+        "A_Child_Sleep_Bed_R_02_Ing",
+        "A_Child_Sleep_Bed_R_End",
+        "A_Child_Sleep_Bed_R_Start",
+        "A_Child_Sleep_Bed_R_WakeUp",
+        "A_Child_Sleep_Bed_R_WakeUp_Head",
+        "A_Child_Sleep_Bed_R_fast_End",
+        "A_Child_Sleep_FloorSit_End",
+        "A_Child_Sleep_FloorSit_Ing",
+        "A_Child_Sleep_FloorSit_Start",
+        "A_Child_Sleep_Floor_L_01_Ing",
+        "A_Child_Sleep_Floor_L_02_Ing",
+        "A_Child_Sleep_Floor_L_End",
+        "A_Child_Sleep_Floor_L_Start",
+        "A_Child_Sleep_Floor_L_fast_End",
+        "A_Child_Sleep_Floor_R_01_Ing",
+        "A_Child_Sleep_Floor_R_02_Ing",
+        "A_Child_Sleep_Floor_R_End",
+        "A_Child_Sleep_Floor_R_Start",
+        "A_Child_Sleep_Floor_R_fast_End",
+        "A_Child_Sleep_Sofa_End",
+        "A_Child_Sleep_Sofa_Ing",
+        "A_Child_Sleep_Sofa_Start",
+        "A_Child_Sleep_Sofa_fast_End",
+        "A_Child_Sleep_Tent_End",
+        "A_Child_Sleep_Tent_Ing",
+        "A_Child_Sleep_Tent_Start",
+        "A_Child_Sleep_Tent_fast_End",
+        "A_Child_Stand_Hot_01",
+        "A_Child_Stand_Hot_04_WipeR",
+        "A_Child_Stand_Hot_05_WipeL",
+        "A_Child_Stand_Hot_08_SunShadeR",
+        "A_Child_Stand_Hot_09_SunShadeL",
+        "A_Child_Stand_Mockery_02_Fear",
+        "A_Child_Stand_Nails_01",
+        "A_Child_Stand_Nails_02",
+        "A_Child_Stand_Nails_03",
+        "A_Child_Stand_Nails_04",
+        "A_Child_Stand_ShiftWeight",
+        "A_Child_Stand_Tired_01",
+        "A_Child_Stand_Tired_02",
+        "A_Child_Stand_Tired_03",
+        "A_Child_Stand_Tired_04_Back",
+        "A_Child_Stand_Tired_05_Yawn",
+        "A_Child_Stand_Tired_06_Yawn",
+        "A_Child_Stand_Waiting_LookAround_04",
+        "A_Child_Stand_Waiting_LookAround_06",
+        "A_Child_Stand_Waiting_LookAround_07",
+        "A_Child_Stand_WeightL_End",
+        "A_Child_Stand_WeightL_Loop_01",
+        "A_Child_Stand_WeightL_Loop_02",
+        "A_Child_Stand_WeightL_Loop_03_LookAround",
+        "A_Child_Stand_WeightL_Loop_04_LookAround",
+        "A_Child_Stand_WeightL_Loop_05_Look",
+        "A_Child_Stand_WeightL_Loop_06_LookR",
+        "A_Child_Stand_WeightL_Loop_07_LookL",
+        "A_Child_Stand_WeightL_Start",
+        "A_Child_Stand_WeightR_End",
+        "A_Child_Stand_WeightR_Loop_01",
+        "A_Child_Stand_WeightR_Loop_02",
+        "A_Child_Stand_WeightR_Loop_03_Finger",
+        "A_Child_Stand_WeightR_Loop_04_LookAround",
+        "A_Child_Stand_WeightR_Loop_05_LookAround",
+        "A_Child_Stand_WeightR_Start",
+        "A_Child_Stretch04",
+        "A_Child_Stretch05",
+        "A_Child_Stretch06a",
+        "A_Child_Stretch06b",
+        "A_Child_stretch02b",
+        "A_Child_stretch03",
+        "A_Cut_Low_Table_End",
+        "A_Cut_Low_Table_Ing",
+        "A_Cut_Low_Table_Start",
+        "A_Cut_test_End",
+        "A_Cut_test_Ing",
+        "A_Cut_test_Start",
+        "A_Idie_speech_DX",
+        "A_JumpOff_Anim",
+        "A_JumpOff_Anim_UPDATE",
+        "A_Lay_End",
+        "A_Lay_Ing",
+        "A_Lay_Start",
+        "A_LeftHandRompplay_End",
+        "A_LeftHandRompplay_Ing",
+        "A_LeftHandRompplay_Start",
+        "A_MopFloor",
+        "A_MopFloor_low",
+        "A_Read",
+        "A_Read_Ing",
+        "A_Read_book",
+        "A_Run_Kid",
+        "A_Sit_End",
+        "A_Sit_Ing",
+        "A_Sit_Start",
+        "A_Sleep_End",
+        "A_Sleep_Ing",
+        "A_Sleep_Sofa_End",
+        "A_Sleep_Sofa_Ing",
+        "A_Sleep_Sofa_Start",
+        "A_Sleep_Start",
+        "A_Swing_End",
+        "A_Swing_Ing",
+        "A_Swing_Start",
+        "A_ThirdPersonRun",
+        "A_Walk",
+        "A_Wave_A",
+        "A_Wave_B",
+        "A_Wave_C",
+        "A_Wave_D",
+        "A_Wave_E",
+        "A_WriteInBlackBoard",
+        "A_hand_catch",
+        "A_hand_putdown",
+        "ClimbDown",
+        "ClimbObject",
+        "CloseDoor",
+        "EatOrDrink",
+        "HandBack",
+        "HandReach",
+        "HandRelease",
+        "IdleGesture",
+        "Interact",
+        "LookAtLocation",
+        "LookAtLocationWithDuration",
+        "Manny_Mantle_1m_LH",
+        "Manny_Mantle_2m",
+        "MoveToComponent",
+        "MoveToLocation",
+        "MoveToObject",
+        "NodHead",
+        "NodHeadWithDuration",
+        "OpenDoor",
+        "PlayAnimation",
+        "PointAtLocation",
+        "PointAtLocationWithDuration",
+        "PourWater",
+        "PutDownToLocation",
+        "RaiseHand",
+        "RaiseHandWithDuration",
+        "ReadBook",
+        "RompPlay",
+        "RompPlayWithDuration",
+        "SDAS_Byebye",
+        "SDAS_SitDownPlayToy",
+        "ShakeHead",
+        "ShakeHeadWithDuration",
+        "SitDownToLocation",
+        "SitDownToObject",
+        "SleepDown",
+        "SleepUp",
+        "SliceFood",
+        "StandUp",
+        "TakeObject",
+        "TrySlicingFood",
+        "TurnInDegree",
+        "TurnToComponent",
+        "TurnToLocation",
+        "TurnToObject",
+        "Wait",
+        "WashFace",
+        "WashHands",
+        "WashObjectInHand",
+        "WaveHand",
+        "WaveHandWithDuration"
+      ],
+      "npc_action_names": [
+        "climb_down",
+        "climb_on",
+        "close",
+        "cut",
+        "dance",
+        "drink",
+        "drop",
+        "eat",
+        "facial_expression",
+        "follow",
+        "get_up_from_lying",
+        "get_up_from_sitting",
+        "hang_object",
+        "look_at",
+        "open",
+        "pick_up",
+        "place",
+        "plug_in",
+        "point_at",
+        "pour",
+        "raise_hand",
+        "read",
+        "sit_down",
+        "sleep_on",
+        "speak",
+        "stop_action",
+        "switch_off",
+        "switch_on",
+        "turn",
+        "unplug",
+        "use_air_conditioner_remote",
+        "use_television_remote",
+        "walk",
+        "walk_to",
+        "wash_face",
+        "wash_hand",
+        "wave_hand"
+      ],
+      "composite_actions": [
+        "Celebrate",
+        "ClimbAndObserve",
+        "Comfort",
+        "ExpressDisappointment",
+        "ExpressFatigue",
+        "GazeAtSky",
+        "Greet",
+        "GreetWithBow",
+        "Handshake",
+        "HideAndPeek",
+        "InspectSurroundings",
+        "ItemExchange",
+        "ReactToFear",
+        "Swing",
+        "TakePhoto",
+        "WaveGoodbye"
+      ],
+      "animation_atoms": [
+        "A_Child_Cheer",
+        "A_Child_RM_Applaud_N",
+        "A_Child_RM_Bow_L",
+        "A_Child_RM_Emotion_Despondent_Stand",
+        "A_Child_RM_Emotion_Happy_Stand_swing",
+        "A_Child_RM_Greeting_handshakes01a",
+        "A_Child_RM_hug010a",
+        "A_Child_Stand_Mockery_02_Fear",
+        "A_Child_Stand_Nails_02",
+        "A_Child_Stand_Tired_02",
+        "A_Child_Stand_Tired_06_Yawn",
+        "A_Child_Stand_Waiting_LookAround_06",
+        "A_Swing_End",
+        "A_Swing_Ing",
+        "A_Swing_Start",
+        "ClimbDown",
+        "ClimbObject",
+        "HandBack",
+        "HandRelease",
+        "IdleGesture",
+        "LookAtLocationWithDuration",
+        "MoveToLocation",
+        "MoveToObject",
+        "PointAtLocationWithDuration",
+        "RaiseHandWithDuration",
+        "SDAS_Byebye",
+        "ShakeHead",
+        "ShakeHeadWithDuration",
+        "TakeObject",
+        "TurnToComponent",
+        "TurnToLocation",
+        "TurnToObject",
+        "WaveHandWithDuration"
+      ]
+    }
+  },
+  "scene_projection": {
+    "room_families": {
+      "delivery_station": {
+        "categories": [
+          "parcelRoom"
+        ],
+        "rooms": [
+          {
+            "zh_name": "快递站",
+            "room_name": "parcelRoom",
+            "room_category": "parcelRoom",
+            "level_name": "SDBP_Map_CourierStation",
+            "box_count": 1
+          }
+        ]
+      },
+      "learning_and_public_activity": {
+        "categories": [
+          "activityRoom",
+          "chessRoom",
+          "lobby",
+          "meetingRoom",
+          "readingRoom",
+          "studyRoom",
+          "toyRoom"
+        ],
+        "rooms": [
+          {
+            "zh_name": "阅览室",
+            "room_name": "readingRoom",
+            "room_category": "readingRoom",
+            "level_name": "SDBP_Map_CommunityCenter_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "活动室",
+            "room_name": "activityRoom",
+            "room_category": "activityRoom",
+            "level_name": "SDBP_Map_CommunityCenter_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "会议室",
+            "room_name": "meetingRoom",
+            "room_category": "meetingRoom",
+            "level_name": "SDBP_Map_CommunityCenter_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "棋牌室",
+            "room_name": "chessRoom",
+            "room_category": "chessRoom",
+            "level_name": "SDBP_Map_CommunityCenter_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "教室",
+            "room_name": "studyRoom",
+            "room_category": "studyRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "幼儿园大厅",
+            "room_name": "lobby",
+            "room_category": "lobby",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "玩具房",
+            "room_name": "toyRoom",
+            "room_category": "toyRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 2
+          },
+          {
+            "zh_name": "别墅书房",
+            "room_name": "studyRoom",
+            "room_category": "studyRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅一楼客厅",
+            "room_name": "lobby",
+            "room_category": "lobby",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          }
+        ]
+      },
+      "food_service": {
+        "categories": [
+          "diningRoom",
+          "kitchen"
+        ],
+        "rooms": [
+          {
+            "zh_name": "幼儿园餐厅",
+            "room_name": "diningRoom",
+            "room_category": "diningRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "幼儿园厨房",
+            "room_name": "kitchen",
+            "room_category": "kitchen",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 2
+          },
+          {
+            "zh_name": "别墅餐厅",
+            "room_name": "diningRoom",
+            "room_category": "diningRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 2
+          }
+        ]
+      },
+      "private_living": {
+        "categories": [
+          "babyRoom",
+          "bathroom",
+          "bedroom",
+          "cloakroom",
+          "livingRoom",
+          "mensRoom",
+          "womenRoom"
+        ],
+        "rooms": [
+          {
+            "zh_name": "幼儿园卧室",
+            "room_name": "bedroom_1",
+            "room_category": "bedroom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "女卫生间",
+            "room_name": "womenRoom",
+            "room_category": "womenRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "男卫生间",
+            "room_name": "mensRoom",
+            "room_category": "mensRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "一楼卫生间",
+            "room_name": "bathroom",
+            "room_category": "bathroom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "爷爷奶奶卧室",
+            "room_name": "bedroom_1",
+            "room_category": "bedroom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "阳阳房间",
+            "room_name": "bedroom_0",
+            "room_category": "bedroom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅客厅",
+            "room_name": "livingRoom",
+            "room_category": "livingRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 2
+          },
+          {
+            "zh_name": "儿童房",
+            "room_name": "babyRoom",
+            "room_category": "babyRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "阳阳爸妈卧室",
+            "room_name": "bedroom_2",
+            "room_category": "bedroom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "三楼衣帽间",
+            "room_name": "cloakroom",
+            "room_category": "cloakroom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          }
+        ]
+      },
+      "storage_and_utility": {
+        "categories": [
+          "garage",
+          "laundryRoom",
+          "officeRoom",
+          "storeRoom"
+        ],
+        "rooms": [
+          {
+            "zh_name": "办公室",
+            "room_name": "officeRoom",
+            "room_category": "officeRoom",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 2
+          },
+          {
+            "zh_name": "车库",
+            "room_name": "garage",
+            "room_category": "garage",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "洗衣房",
+            "room_name": "laundryRoom",
+            "room_category": "laundryRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "储物间",
+            "room_name": "storeRoom",
+            "room_category": "storeRoom",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          }
+        ]
+      },
+      "movement_boundary": {
+        "categories": [
+          "balcony",
+          "porch"
+        ],
+        "rooms": [
+          {
+            "zh_name": "幼儿园大厅走廊",
+            "room_name": "porch_0",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "幼儿园卫生间走廊",
+            "room_name": "porch_0",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_Kindergarten_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅车库走廊",
+            "room_name": "porch_3",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅后院走廊",
+            "room_name": "porch_4",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅书房走廊",
+            "room_name": "porch_5",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "二楼走廊",
+            "room_name": "porch_0",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅二楼梯子走廊",
+            "room_name": "porch_1",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "别墅二楼卫生间",
+            "room_name": "porch_2",
+            "room_category": "porch",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "二楼阳台",
+            "room_name": "balcony",
+            "room_category": "balcony",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          },
+          {
+            "zh_name": "三楼阳台",
+            "room_name": "balcony",
+            "room_category": "balcony",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 1
+          }
+        ]
+      },
+      "health_and_sport": {
+        "categories": [
+          "gym"
+        ],
+        "rooms": [
+          {
+            "zh_name": "健身房",
+            "room_name": "gym",
+            "room_category": "gym",
+            "level_name": "SDBP_Map_HouseVilla_GrowingPains",
+            "box_count": 2
+          }
+        ]
+      }
+    },
+    "current_scene_support": {
+      "restaurant": {
+        "status": "partial",
+        "rooms": [
+          "别墅餐厅",
+          "幼儿园厨房",
+          "幼儿园餐厅"
+        ],
+        "note": "AI-town has dining/kitchen spaces, but not a named restaurant organization or shift system."
+      },
+      "farm": {
+        "status": "missing",
+        "rooms": [],
+        "note": "No farm room or cultivation plot is present in this data slice."
+      },
+      "shop": {
+        "status": "object_only",
+        "rooms": [],
+        "note": "Cash-register assets exist, but no shop room or transaction state is explicit."
+      },
+      "public_square": {
+        "status": "partial",
+        "rooms": [
+          "会议室",
+          "别墅一楼客厅",
+          "幼儿园大厅",
+          "活动室",
+          "阅览室"
+        ],
+        "note": "Shared rooms can stand in for public/community spaces."
+      },
+      "territory_border": {
+        "status": "object_only",
+        "rooms": [
+          "三楼阳台",
+          "二楼走廊",
+          "二楼阳台",
+          "别墅书房走廊",
+          "别墅二楼卫生间",
+          "别墅二楼梯子走廊",
+          "别墅后院走廊",
+          "别墅车库走廊",
+          "幼儿园卫生间走廊",
+          "幼儿园大厅走廊"
+        ],
+        "note": "Door/fence/wall/porch/balcony data can support boundary reasoning, but no ownership boundary graph is present."
+      }
+    }
+  },
+  "resource_projection": {
+    "families": {
+      "consumable_food": {
+        "count": 145,
+        "top_types": [
+          {
+            "type": "cup",
+            "count": 22
+          },
+          {
+            "type": "bread",
+            "count": 16
+          },
+          {
+            "type": "vegetables",
+            "count": 15
+          },
+          {
+            "type": "apple",
+            "count": 12
+          },
+          {
+            "type": "food",
+            "count": 9
+          },
+          {
+            "type": "pear",
+            "count": 8
+          },
+          {
+            "type": "banana",
+            "count": 6
+          },
+          {
+            "type": "doughnut",
+            "count": 6
+          },
+          {
+            "type": "walnuts",
+            "count": 4
+          },
+          {
+            "type": "eggplant",
+            "count": 3
+          },
+          {
+            "type": "biscuit",
+            "count": 3
+          },
+          {
+            "type": "mango",
+            "count": 3
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Apple_Green_01",
+            "type": "apple",
+            "owl": "apple",
+            "caption": "一个绿色的苹果，表面光滑，带茎，适合食用。"
+          },
+          {
+            "resource_id": "BP_Apple_Green_02",
+            "type": "apple",
+            "owl": "apple",
+            "caption": "一个绿色的苹果，表面光滑有光泽，带有一小段茎。"
+          },
+          {
+            "resource_id": "BP_Apple_Red_01",
+            "type": "apple",
+            "owl": "apple",
+            "caption": "一个红色的苹果，表面光滑有光泽，带有一片绿色叶子。"
+          },
+          {
+            "resource_id": "BP_Apple_Red_04",
+            "type": "apple",
+            "owl": "apple",
+            "caption": "一个红色的苹果，表面光滑，带有一小部分绿色，顶部有茎。"
+          },
+          {
+            "resource_id": "BP_Avocado_01",
+            "type": "avocado",
+            "owl": "avocado",
+            "caption": "一个黑色的鳄梨，椭圆形，可食用。"
+          },
+          {
+            "resource_id": "BP_Avocado_01_Half",
+            "type": "food",
+            "owl": "avocado",
+            "caption": "一个切开的鳄梨，绿色果肉，棕色外皮，金色种子，可食用。"
+          },
+          {
+            "resource_id": "BP_Banana_01",
+            "type": "banana",
+            "owl": "banana",
+            "caption": "黄色香蕉，长条形，表面光滑，成熟可食用。"
+          },
+          {
+            "resource_id": "BP_Banana_02",
+            "type": "banana",
+            "owl": "banana",
+            "caption": "一个黄色的香蕉，表面有棕色斑点，用于食用。"
+          },
+          {
+            "resource_id": "BP_Banana_03",
+            "type": "banana",
+            "owl": "banana",
+            "caption": "一串黄色的香蕉，顶部有棕色的茎，用于食用。"
+          },
+          {
+            "resource_id": "BP_Banana_04",
+            "type": "banana",
+            "owl": "banana",
+            "caption": "黄色香蕉，长条形，表面有斑点，适合食用。"
+          }
+        ]
+      },
+      "hydration_source": {
+        "count": 235,
+        "top_types": [
+          {
+            "type": "coffeetable",
+            "count": 69
+          },
+          {
+            "type": "cabinet",
+            "count": 32
+          },
+          {
+            "type": "cup",
+            "count": 22
+          },
+          {
+            "type": "cupboard",
+            "count": 18
+          },
+          {
+            "type": "bowlCupboard",
+            "count": 14
+          },
+          {
+            "type": "decoration",
+            "count": 12
+          },
+          {
+            "type": "drinkContainer",
+            "count": 10
+          },
+          {
+            "type": "watermelon",
+            "count": 8
+          },
+          {
+            "type": "bottle",
+            "count": 6
+          },
+          {
+            "type": "pipe",
+            "count": 4
+          },
+          {
+            "type": "coffee machine",
+            "count": 3
+          },
+          {
+            "type": "dirt",
+            "count": 3
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_BowlCupboard_01",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个木质碗柜，带有抽屉和门板，适合存放餐具或厨房用品。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_02",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个白色和深棕色相间的碗柜，用于存放餐具或装饰品。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_03",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个棕色木质橱柜，带有白色台面和水槽，适合厨房使用。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_04",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个深色木质带白色台面的储物柜，适合存放物品。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_05",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个深色木质碗柜，带有白色台面和方形凹槽，适合厨房或餐厅存放餐具。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_06",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个浅灰色带木纹台面的柜子，用于存放物品。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_07",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个浅灰色带木纹台面的橱柜，带有抽屉和水槽，用于厨房储物和洗菜。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_08",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个深棕色的木质柜子，带有白色台面和单个门板，适合浴室或厨房使用。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_09",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "一个浅棕色的柜子，带有白色大理石台面，适合厨房或浴室使用。"
+          },
+          {
+            "resource_id": "BP_BowlCupboard_10",
+            "type": "bowlCupboard",
+            "owl": "bowlCupboard",
+            "caption": "浅色木纹抽屉柜，带黑色玻璃台面，适合厨房或浴室存放物品。"
+          }
+        ]
+      },
+      "rest_resource": {
+        "count": 209,
+        "top_types": [
+          {
+            "type": "pillow",
+            "count": 54
+          },
+          {
+            "type": "sofa",
+            "count": 51
+          },
+          {
+            "type": "bed",
+            "count": 25
+          },
+          {
+            "type": "bedside",
+            "count": 15
+          },
+          {
+            "type": "Pillow",
+            "count": 10
+          },
+          {
+            "type": "sofastool",
+            "count": 8
+          },
+          {
+            "type": "stool",
+            "count": 6
+          },
+          {
+            "type": "Sofa",
+            "count": 6
+          },
+          {
+            "type": "carpet",
+            "count": 4
+          },
+          {
+            "type": "curtains",
+            "count": 4
+          },
+          {
+            "type": "nightstand",
+            "count": 3
+          },
+          {
+            "type": "Bed",
+            "count": 2
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Ancient_Flower_Pillow_01",
+            "type": "pillow",
+            "owl": "pillow",
+            "caption": "一个红色的枕头，带有花卉图案，适合装饰或作为睡眠辅助。"
+          },
+          {
+            "resource_id": "BP_Base_Sofa_Beanbag",
+            "type": "sofa",
+            "owl": "shortBackrestSofa",
+            "caption": "一个灰色的沙发，带有卡通海豹图案，适合儿童休息或玩耍。"
+          },
+          {
+            "resource_id": "BP_BedSide_living005",
+            "type": "bedside",
+            "owl": "bedside",
+            "caption": "黑色床头柜，带抽屉，方形设计，适合卧室放置小物件。"
+          },
+          {
+            "resource_id": "BP_BedSide_shelf007",
+            "type": "bedside",
+            "owl": "bedside",
+            "caption": "黑色床头柜，三抽屉设计，金属腿，现代简约风格。"
+          },
+          {
+            "resource_id": "BP_Bed_007",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一张黑色皮质床，带有白色床垫和棕色毯子，用于睡眠休息。"
+          },
+          {
+            "resource_id": "BP_Bed_01",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一张床，白色床头，灰色枕头和被子，木质床架，用于睡眠休息。"
+          },
+          {
+            "resource_id": "BP_Bed_01_TL",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一张黑色床，带有条纹床单和枕头，用于睡眠。"
+          },
+          {
+            "resource_id": "BP_Bed_02",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一个木质床架，带有白色床垫和床单，用于睡眠休息。"
+          },
+          {
+            "resource_id": "BP_Bed_02_TL",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一个灰色的床，带有软垫和靠背，适合休息或睡眠。"
+          },
+          {
+            "resource_id": "BP_Bed_04",
+            "type": "bed",
+            "owl": "bed",
+            "caption": "一张木制床，带有白色条纹床单和枕头，用于睡眠休息。"
+          }
+        ]
+      },
+      "play_learning_resource": {
+        "count": 3285,
+        "top_types": [
+          {
+            "type": "decoration",
+            "count": 242
+          },
+          {
+            "type": "wall",
+            "count": 208
+          },
+          {
+            "type": "chair",
+            "count": 106
+          },
+          {
+            "type": "book",
+            "count": 75
+          },
+          {
+            "type": "painting",
+            "count": 70
+          },
+          {
+            "type": "coffeetable",
+            "count": 69
+          },
+          {
+            "type": "toy",
+            "count": 65
+          },
+          {
+            "type": "floorBoard",
+            "count": 59
+          },
+          {
+            "type": "diningTable",
+            "count": 58
+          },
+          {
+            "type": "pillow",
+            "count": 54
+          },
+          {
+            "type": "plant",
+            "count": 54
+          },
+          {
+            "type": "door",
+            "count": 52
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Accessory_01",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一个白色的圆柱形物品，可能是一个装饰品或小配件。"
+          },
+          {
+            "resource_id": "BP_Accessory_02",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一个金属双层架子，用于悬挂和收纳物品。"
+          },
+          {
+            "resource_id": "BP_Accessory_03",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一个金色金属框架的收纳架，带有红色圆形装饰和黑色条纹垫子，用于存放小物件。"
+          },
+          {
+            "resource_id": "BP_Accessory_04",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一个木制秋千，白色坐垫，绳索悬挂，适合户外休闲娱乐。"
+          },
+          {
+            "resource_id": "BP_Accessory_05",
+            "type": "board",
+            "owl": "board",
+            "caption": "蓝色矩形板，写有“达达快递”及寄件价格表，用于快递服务宣传。"
+          },
+          {
+            "resource_id": "BP_Accessory_06",
+            "type": "picture",
+            "owl": "picture",
+            "caption": "一张快递服务宣传海报，浅蓝色背景，卡通人物搬运货物，突出快递高效、安全送达和品质服务。"
+          },
+          {
+            "resource_id": "BP_Accessory_1",
+            "type": "basket",
+            "owl": "basket",
+            "caption": "一个灰色塑料购物篮，带有黑色手柄，用于携带物品。"
+          },
+          {
+            "resource_id": "BP_Accessory_168",
+            "type": "signs",
+            "owl": "sign",
+            "caption": "一个带有“打折专区”文字的黄色背景标牌，用于促销活动标识。"
+          },
+          {
+            "resource_id": "BP_Accessory_2",
+            "type": "ShoppingCart",
+            "owl": "shoppingCart",
+            "caption": "一个金属购物车，带有轮子和手柄，用于超市购物。"
+          },
+          {
+            "resource_id": "BP_Accessory_4",
+            "type": "CashRegister",
+            "owl": "cashregister",
+            "caption": "黑色现金收银机，带触摸屏和键盘，用于销售点交易管理。"
+          }
+        ]
+      },
+      "exchange_delivery_object": {
+        "count": 131,
+        "top_types": [
+          {
+            "type": "box",
+            "count": 36
+          },
+          {
+            "type": "storageBox",
+            "count": 12
+          },
+          {
+            "type": "basket",
+            "count": 8
+          },
+          {
+            "type": "decoration",
+            "count": 8
+          },
+          {
+            "type": "buildingBlock",
+            "count": 7
+          },
+          {
+            "type": "toolbox",
+            "count": 7
+          },
+          {
+            "type": "wastebasket",
+            "count": 7
+          },
+          {
+            "type": "shoesCabinet",
+            "count": 5
+          },
+          {
+            "type": "CashRegister",
+            "count": 3
+          },
+          {
+            "type": "bag",
+            "count": 3
+          },
+          {
+            "type": "apple",
+            "count": 2
+          },
+          {
+            "type": "package",
+            "count": 2
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Accessory_1",
+            "type": "basket",
+            "owl": "basket",
+            "caption": "一个灰色塑料购物篮，带有黑色手柄，用于携带物品。"
+          },
+          {
+            "resource_id": "BP_Accessory_4",
+            "type": "CashRegister",
+            "owl": "cashregister",
+            "caption": "黑色现金收银机，带触摸屏和键盘，用于销售点交易管理。"
+          },
+          {
+            "resource_id": "BP_Accessory_Box",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一个金属网格购物篮，带有木质把手，用于存放物品。"
+          },
+          {
+            "resource_id": "BP_Accessory_Box1",
+            "type": "box",
+            "owl": "box",
+            "caption": "一个棕色的纸箱，带有绿色标签和白色条纹，用于包装和运输物品。"
+          },
+          {
+            "resource_id": "BP_Accessory_Cash_Register",
+            "type": "CashRegister",
+            "owl": "cashregister",
+            "caption": "白色现金收银机，带触摸屏和键盘，用于交易操作。"
+          },
+          {
+            "resource_id": "BP_Accessory_Cash_Register1",
+            "type": "POSmachine",
+            "owl": "cashregister",
+            "caption": "银色现金收银机，带数字键盘和打印功能。"
+          },
+          {
+            "resource_id": "BP_Accessory_Cash_Register2",
+            "type": "CashRegister",
+            "owl": "cashregister",
+            "caption": "白色带黑色条纹的现金收银机，设计现代简约。"
+          },
+          {
+            "resource_id": "BP_Apple_Basket_01",
+            "type": "apple",
+            "owl": "basket",
+            "caption": "一个装有红苹果的金属篮子，用于存放水果。"
+          },
+          {
+            "resource_id": "BP_Bag_01",
+            "type": "bag",
+            "owl": "bag",
+            "caption": "一个黄色的背包，带有彩色图案和拉链口袋，适合日常携带物品。"
+          },
+          {
+            "resource_id": "BP_Bag_02",
+            "type": "bag",
+            "owl": "bag",
+            "caption": "浅蓝色背包，带拉链和肩带设计。"
+          }
+        ]
+      },
+      "boundary_access_object": {
+        "count": 449,
+        "top_types": [
+          {
+            "type": "wall",
+            "count": 208
+          },
+          {
+            "type": "door",
+            "count": 52
+          },
+          {
+            "type": "window",
+            "count": 43
+          },
+          {
+            "type": "curtains",
+            "count": 25
+          },
+          {
+            "type": "decorativeDoor",
+            "count": 21
+          },
+          {
+            "type": "decoration",
+            "count": 15
+          },
+          {
+            "type": "mirror",
+            "count": 13
+          },
+          {
+            "type": "decorationLamp",
+            "count": 11
+          },
+          {
+            "type": "wallpaper",
+            "count": 7
+          },
+          {
+            "type": "curtain",
+            "count": 4
+          },
+          {
+            "type": "Wall",
+            "count": 4
+          },
+          {
+            "type": "windowframe",
+            "count": 3
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Accessory_Fence",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "黑色金属围栏，用于宠物围栏或花园围栏。"
+          },
+          {
+            "resource_id": "BP_Accessory_WallLamp",
+            "type": "accessory",
+            "owl": "accessory",
+            "caption": "一根黑色的细长杆状物品，可能用于支撑或装饰。"
+          },
+          {
+            "resource_id": "BP_Attic_Window_Frame_01",
+            "type": "windowframe",
+            "owl": "windowframe",
+            "caption": "一个黑色的三角形窗框，由多根垂直和水平金属杆组成，用于固定窗户玻璃。"
+          },
+          {
+            "resource_id": "BP_Attic_Window_Frame_02",
+            "type": "windowframe",
+            "owl": "windowframe",
+            "caption": "一个木制的窗框，由两根垂直木条和水平木条组成，用于固定窗户。"
+          },
+          {
+            "resource_id": "BP_Attic_Window_Frame_03",
+            "type": "windowframe",
+            "owl": "windowframe",
+            "caption": "一个由木头制成的三角形窗框，用于固定窗户。"
+          },
+          {
+            "resource_id": "BP_Balcony_Glass_Map008",
+            "type": "wall",
+            "owl": "wall",
+            "caption": "灰色墙角装饰板，用于室内隔断或装饰。"
+          },
+          {
+            "resource_id": "BP_Base_Wall_02",
+            "type": "wall",
+            "owl": "wall",
+            "caption": "一个由白色材料制成的墙结构，带有彩色图案装饰，用于分隔空间。"
+          },
+          {
+            "resource_id": "BP_BrickDoorRound_01",
+            "type": "brick",
+            "owl": "brick",
+            "caption": "六块不同深浅的棕色砖块排列成垂直线状。"
+          },
+          {
+            "resource_id": "BP_Cabinet_04_NoDoor",
+            "type": "cabinet",
+            "owl": "cabinet",
+            "caption": "深色木制柜子，带有交叉装饰和多个隔层。"
+          },
+          {
+            "resource_id": "BP_Curtain_Lobby_Frame",
+            "type": "curtain frame",
+            "owl": "curtainframe",
+            "caption": "棕色金属窗帘框架，用于固定窗帘，提供支撑和安装。"
+          }
+        ]
+      },
+      "tool_equipment": {
+        "count": 126,
+        "top_types": [
+          {
+            "type": "stool",
+            "count": 34
+          },
+          {
+            "type": "oven",
+            "count": 8
+          },
+          {
+            "type": "sofastool",
+            "count": 8
+          },
+          {
+            "type": "toolbox",
+            "count": 7
+          },
+          {
+            "type": "decoration",
+            "count": 6
+          },
+          {
+            "type": "pliers",
+            "count": 6
+          },
+          {
+            "type": "screwdriver",
+            "count": 6
+          },
+          {
+            "type": "wrench",
+            "count": 5
+          },
+          {
+            "type": "keyboard",
+            "count": 4
+          },
+          {
+            "type": "computer",
+            "count": 4
+          },
+          {
+            "type": "chair",
+            "count": 3
+          },
+          {
+            "type": "coffee machine",
+            "count": 3
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Accessory_Cash_Register1",
+            "type": "POSmachine",
+            "owl": "cashregister",
+            "caption": "银色现金收银机，带数字键盘和打印功能。"
+          },
+          {
+            "resource_id": "BP_Accessory_Cash_Register3",
+            "type": "keyboard",
+            "owl": "keyboard",
+            "caption": "黑色键盘，灰色键帽，数字区在右侧。"
+          },
+          {
+            "resource_id": "BP_Accessory_Keyboard",
+            "type": "keyboard",
+            "owl": "keyboard",
+            "caption": "黑色键盘，全尺寸设计，适合办公或游戏使用。"
+          },
+          {
+            "resource_id": "BP_CT_Dispensary_01",
+            "type": "CTMachine",
+            "owl": "CTMachine",
+            "caption": "一个CT机，白色外壳，带有蓝色X光片显示手部骨骼图像，用于医学影像检查。"
+          },
+          {
+            "resource_id": "BP_CT_Dispensary_02",
+            "type": "CTMachine",
+            "owl": "CTMachine",
+            "caption": "一个装有CT扫描图像的展示盒，用于医疗诊断。"
+          },
+          {
+            "resource_id": "BP_Chair_B2",
+            "type": "stool",
+            "owl": "stool",
+            "caption": "黄色圆凳，三腿设计，适合儿童或矮小空间使用。"
+          },
+          {
+            "resource_id": "BP_Chair_Stool_01",
+            "type": "chair",
+            "owl": "chair",
+            "caption": "一把白色的木制椅子，有靠背和四条腿，适合用餐或休息。"
+          },
+          {
+            "resource_id": "BP_Chair_stool_001",
+            "type": "chair",
+            "owl": "chair",
+            "caption": "一个白色金属吧台椅，设计简约现代，适合酒吧或餐厅使用。"
+          },
+          {
+            "resource_id": "BP_Closestool_01",
+            "type": "toilet",
+            "owl": "toilet",
+            "caption": "一个灰色的马桶，带有黑色盖子，用于排泄。"
+          },
+          {
+            "resource_id": "BP_CoffeeMachine",
+            "type": "coffeeMachine",
+            "owl": "coffeeMachine",
+            "caption": "一台灰色的咖啡机，带有黑色把手和旋钮，用于制作咖啡饮品。"
+          }
+        ]
+      },
+      "hygiene_health_resource": {
+        "count": 110,
+        "top_types": [
+          {
+            "type": "bathshelf",
+            "count": 16
+          },
+          {
+            "type": "towel",
+            "count": 14
+          },
+          {
+            "type": "towelrail",
+            "count": 13
+          },
+          {
+            "type": "wall",
+            "count": 9
+          },
+          {
+            "type": "toilet",
+            "count": 8
+          },
+          {
+            "type": "bathtub",
+            "count": 7
+          },
+          {
+            "type": "dishwasher",
+            "count": 6
+          },
+          {
+            "type": "celling",
+            "count": 2
+          },
+          {
+            "type": "carpet",
+            "count": 2
+          },
+          {
+            "type": "decoration",
+            "count": 2
+          },
+          {
+            "type": "door",
+            "count": 2
+          },
+          {
+            "type": "Stethoscope",
+            "count": 2
+          }
+        ],
+        "examples": [
+          {
+            "resource_id": "BP_Bag_RabbitMask",
+            "type": "package",
+            "owl": "package",
+            "caption": "一个浅色的包，带有肩带和拉链，可能用于日常携带物品。"
+          },
+          {
+            "resource_id": "BP_BathCabinet_005",
+            "type": "bathcabinet",
+            "owl": "bathcabinet",
+            "caption": "一个灰色的浴室柜，长方形，带有黑色条纹，用于存放洗浴用品。"
+          },
+          {
+            "resource_id": "BP_BathShelf_01",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个灰色的浴室置物架，用于放置洗浴用品。"
+          },
+          {
+            "resource_id": "BP_BathShelf_08",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个棕色的浴室置物架，金属框架，用于放置洗浴用品。"
+          },
+          {
+            "resource_id": "BP_BathShelf_09",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "黑色金属浴室置物架，用于悬挂毛巾或衣物。"
+          },
+          {
+            "resource_id": "BP_BathShelf_10",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个金属浴巾架，用于浴室悬挂和收纳毛巾。"
+          },
+          {
+            "resource_id": "BP_BathShelf_11",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个木质浴室置物架，白色隔板，用于收纳毛巾、洗漱用品等。"
+          },
+          {
+            "resource_id": "BP_BathShelf_12",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个木质的浴室置物架，用于放置洗浴用品。"
+          },
+          {
+            "resource_id": "BP_BathShelf_13",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "一个金色的浴室置物架，用于悬挂毛巾或衣物。"
+          },
+          {
+            "resource_id": "BP_BathShelf_3",
+            "type": "bathshelf",
+            "owl": "bathshelf",
+            "caption": "白色的浴巾架，长条形，用于浴室放置浴巾。"
+          }
+        ]
+      }
+    },
+    "top_resource_types": [
+      {
+        "type": "decoration",
+        "count": 242
+      },
+      {
+        "type": "wall",
+        "count": 208
+      },
+      {
+        "type": "chair",
+        "count": 106
+      },
+      {
+        "type": "book",
+        "count": 75
+      },
+      {
+        "type": "painting",
+        "count": 70
+      },
+      {
+        "type": "coffeetable",
+        "count": 69
+      },
+      {
+        "type": "toy",
+        "count": 65
+      },
+      {
+        "type": "floorBoard",
+        "count": 59
+      },
+      {
+        "type": "diningTable",
+        "count": 58
+      },
+      {
+        "type": "pillow",
+        "count": 54
+      },
+      {
+        "type": "plant",
+        "count": 54
+      },
+      {
+        "type": "door",
+        "count": 52
+      },
+      {
+        "type": "sofa",
+        "count": 51
+      },
+      {
+        "type": "ceiling",
+        "count": 50
+      },
+      {
+        "type": "cabinet",
+        "count": 49
+      },
+      {
+        "type": "carpet",
+        "count": 44
+      },
+      {
+        "type": "window",
+        "count": 43
+      },
+      {
+        "type": "buildingBlock",
+        "count": 41
+      },
+      {
+        "type": "desk",
+        "count": 39
+      },
+      {
+        "type": "box",
+        "count": 36
+      },
+      {
+        "type": "stool",
+        "count": 34
+      },
+      {
+        "type": "vase",
+        "count": 34
+      },
+      {
+        "type": "Mahjong",
+        "count": 34
+      },
+      {
+        "type": "bookcase",
+        "count": 31
+      },
+      {
+        "type": "plate",
+        "count": 27
+      },
+      {
+        "type": "bed",
+        "count": 25
+      },
+      {
+        "type": "table",
+        "count": 25
+      },
+      {
+        "type": "curtains",
+        "count": 25
+      },
+      {
+        "type": "ceilinglamp",
+        "count": 24
+      },
+      {
+        "type": "bread",
+        "count": 22
+      },
+      {
+        "type": "cup",
+        "count": 22
+      },
+      {
+        "type": "frame",
+        "count": 21
+      },
+      {
+        "type": "bottle",
+        "count": 21
+      },
+      {
+        "type": "decorativeDoor",
+        "count": 21
+      },
+      {
+        "type": "silverware",
+        "count": 19
+      },
+      {
+        "type": "mirror",
+        "count": 19
+      },
+      {
+        "type": "cupboard",
+        "count": 18
+      },
+      {
+        "type": "shoe",
+        "count": 17
+      },
+      {
+        "type": "bathshelf",
+        "count": 16
+      },
+      {
+        "type": "rack",
+        "count": 16
+      }
+    ]
+  },
+  "observable_projection": {
+    "position": {
+      "status": "direct",
+      "source": "room_info_with_location boxes/location plus MoveTo actions",
+      "pipeline_use": "Scope, Trigger, territory/boundary checks, room-presence-derived attendance."
+    },
+    "room_presence": {
+      "status": "direct_if_runtime_logs_positions",
+      "source": "38 classified room entries",
+      "pipeline_use": "Can replace weak fictional check-in with spatial presence evidence."
+    },
+    "object_possession": {
+      "status": "inferred",
+      "source": "TakeObject, PutDownToLocation, HandRelease, pick_up/place/drop",
+      "pipeline_use": "Property, delivery handoff, exchange, shared-object use."
+    },
+    "object_state": {
+      "status": "inferred",
+      "source": "OpenDoor, CloseDoor, Interact, switch_on/switch_off",
+      "pipeline_use": "Access boundary, room/device use, safety constraints."
+    },
+    "need_state_delta": {
+      "status": "direct_from_resource_affordances",
+      "source": "HungryValue, ThirstyValue, SleepyValue, BoredomValue fields",
+      "pipeline_use": "CUV V0 grounding: food, water, sleep, health/play pressure."
+    },
+    "resource_affordance": {
+      "status": "direct",
+      "source": "4690 family memberships across resources",
+      "pipeline_use": "Atomic-goal induction and object vocabulary selection."
+    },
+    "social_interaction_event": {
+      "status": "direct",
+      "source": "npc_actions and composite_actions",
+      "pipeline_use": "Social commitment, comfort, conflict de-escalation, reporting."
+    }
+  },
+  "evidence_projection": {
+    "movement_log": {
+      "status": "derivable",
+      "backing": [
+        "MoveToComponent",
+        "MoveToLocation",
+        "MoveToObject",
+        "walk",
+        "walk_to"
+      ]
+    },
+    "room_presence_log": {
+      "status": "derivable",
+      "backing": [
+        "room_info boxes/location",
+        "MoveToLocation",
+        "MoveToObject",
+        "walk_to"
+      ]
+    },
+    "state_log": {
+      "status": "derivable",
+      "backing": [
+        "resource affordance values",
+        "EatOrDrink",
+        "SleepDown",
+        "SleepUp",
+        "ExpressFatigue"
+      ]
+    },
+    "object_interaction_log": {
+      "status": "derivable",
+      "backing": [
+        "HandRelease",
+        "Interact",
+        "PutDownToLocation",
+        "TakeObject"
+      ]
+    },
+    "social_graph_log": {
+      "status": "partial",
+      "backing": [
+        "Comfort",
+        "Greet",
+        "Handshake",
+        "ItemExchange",
+        "speak"
+      ]
+    },
+    "task_log": {
+      "status": "missing",
+      "backing": []
+    },
+    "contract_log": {
+      "status": "missing",
+      "backing": []
+    },
+    "owner_log": {
+      "status": "missing",
+      "backing": []
+    },
+    "checkin_log": {
+      "status": "derivable_not_native",
+      "backing": [
+        "room_presence event at configured location/time"
+      ]
+    },
+    "checkout_log": {
+      "status": "derivable_not_native",
+      "backing": [
+        "room exit event at configured location/time"
+      ]
+    },
+    "patrol_report": {
+      "status": "missing",
+      "backing": []
+    }
+  },
+  "pipeline_hooks": {
+    "atomic_goal_library": {
+      "hook": "Use room/resource/action evidence to generate new AI-town-native atomic goals.",
+      "example": "parcelRoom + package + ItemExchange => parcel handoff / pickup-room boundary goals."
+    },
+    "environment_constraints": {
+      "hook": "Replace abstract W=(R,A,O,E,S) with AI-town-backed action/room/resource support annotations.",
+      "example": "Exec(g,W) can distinguish native action support from inferred support."
+    },
+    "candidate_generation": {
+      "hook": "Add a generator that emits candidates from AI-town actions, rooms, resource families, and evidence logs.",
+      "example": "For delivery goals, prefer MoveToLocation + TakeObject + PutDownToLocation + room_presence evidence."
+    },
+    "aog_scoring": {
+      "hook": "Add a real-data grounding feature to scoring instead of only string membership in world_model.json.",
+      "example": "Give lower score to Harvest if only inferred through TakeObject and no owner/crop plot exists."
+    },
+    "mcmc_search": {
+      "hook": "Use missing-real-data penalties to bias proposals toward executable and observable structures.",
+      "example": "If contract_log is missing, prefer room/action/object evidence over contract-heavy clauses."
+    },
+    "llm_rendering": {
+      "hook": "Render clauses using AI-town-native scenes and objects, not only farm/shop/restaurant abstractions.",
+      "example": "Use 快递站、幼儿园餐厅、阅览室、玩具房 as concrete places."
+    }
+  }
+}

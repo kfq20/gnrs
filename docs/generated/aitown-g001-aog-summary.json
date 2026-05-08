@@ -1,0 +1,473 @@
+{
+  "goal_id": "AITOWN-G001",
+  "name": "parcel_room_package_handoff",
+  "title_zh": "快递站包裹交接 AOG 树",
+  "diagram_kind": "actual_aog_tree",
+  "intent": "保证从快递站取出的包裹必须完成交接或放到约定位置，并留下可追踪证据。",
+  "scene_tags": [
+    "parcelRoom"
+  ],
+  "objects": [
+    "package",
+    "parcelRoom"
+  ],
+  "required_actions": [
+    "Deliver",
+    "MoveTo",
+    "Interact"
+  ],
+  "forbidden_actions": [],
+  "required_observables": [
+    "room_presence",
+    "object_possession",
+    "position"
+  ],
+  "required_evidence": [
+    "movement_log",
+    "object_interaction_log",
+    "room_presence_log"
+  ],
+  "preferred_values": {
+    "order": 0.86,
+    "fairness": 0.76,
+    "efficiency": 0.88,
+    "autonomy": 0.42,
+    "safety": 0.4
+  },
+  "score": {
+    "total": 0.98075,
+    "base": 1.0,
+    "real_data_grounding": 0.9125,
+    "direct_support": 15,
+    "inferred_support": 5,
+    "missing_support": 0
+  },
+  "tree": {
+    "node_id": "root_0",
+    "kind": "clause_root",
+    "slot_type": "text_atom",
+    "label": "parcel_room_package_handoff",
+    "children": [
+      {
+        "node_id": "and_0",
+        "kind": "and",
+        "slot_type": "text_atom",
+        "label": "ClauseAND",
+        "children": [
+          {
+            "node_id": "scope_0",
+            "kind": "and",
+            "slot_type": "scope",
+            "label": "scope",
+            "children": [
+              {
+                "node_id": "scope_and_0",
+                "kind": "and",
+                "slot_type": "scope",
+                "label": "ScopeAND",
+                "children": [
+                  {
+                    "node_id": "role_set_group_0",
+                    "kind": "and",
+                    "slot_type": "role_set",
+                    "label": "grounded roles",
+                    "children": [
+                      {
+                        "node_id": "role_set_0",
+                        "kind": "terminal",
+                        "slot_type": "role_set",
+                        "label": "organization_member",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "scene_set_group_0",
+                    "kind": "and",
+                    "slot_type": "scene_set",
+                    "label": "AI-town grounded scenes",
+                    "children": [
+                      {
+                        "node_id": "scene_set_0",
+                        "kind": "terminal",
+                        "slot_type": "scene_set",
+                        "label": "parcelRoom",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "object_set_group_0",
+                    "kind": "and",
+                    "slot_type": "object_set",
+                    "label": "AI-town resource objects",
+                    "children": [
+                      {
+                        "node_id": "object_set_0",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "package backed by resource_family:exchange_delivery_object",
+                        "children": []
+                      },
+                      {
+                        "node_id": "object_set_1",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "parcelRoom",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "trigger_0",
+            "kind": "or",
+            "slot_type": "trigger",
+            "label": "trigger",
+            "children": [
+              {
+                "node_id": "event_trigger_0",
+                "kind": "and",
+                "slot_type": "event_trigger",
+                "label": "AI-town event trigger",
+                "children": [
+                  {
+                    "node_id": "event_trigger_1",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "MoveTo event: actor enters or acts inside AI-town scene parcelRoom",
+                    "children": []
+                  },
+                  {
+                    "node_id": "event_trigger_2",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "rule is checked when AI-town action sequence starts: Deliver -> MoveTo -> Interact",
+                    "children": []
+                  },
+                  {
+                    "node_id": "trigger_parameter_branch_0",
+                    "kind": "or",
+                    "slot_type": "trigger_parameter",
+                    "label": "parameter::delivery_deadline_hours",
+                    "children": [
+                      {
+                        "node_id": "parameter_0",
+                        "kind": "terminal",
+                        "slot_type": "parameter",
+                        "label": "delivery_deadline_hours=6",
+                        "children": []
+                      },
+                      {
+                        "node_id": "parameter_1",
+                        "kind": "terminal",
+                        "slot_type": "parameter",
+                        "label": "delivery_deadline_hours=12",
+                        "children": []
+                      },
+                      {
+                        "node_id": "parameter_2",
+                        "kind": "terminal",
+                        "slot_type": "parameter",
+                        "label": "delivery_deadline_hours=24",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "norm_body_0",
+            "kind": "or",
+            "slot_type": "norm_body",
+            "label": "norm_body",
+            "children": [
+              {
+                "node_id": "obligation_0",
+                "kind": "and",
+                "slot_type": "obligation",
+                "label": "AI-town obligation norm",
+                "children": [
+                  {
+                    "node_id": "required_action_0",
+                    "kind": "terminal",
+                    "slot_type": "required_action",
+                    "label": "Deliver inferred via MoveToObject, MoveToLocation, TakeObject, PutDownToLocation, ItemExchange, place, drop",
+                    "children": []
+                  },
+                  {
+                    "node_id": "required_action_1",
+                    "kind": "terminal",
+                    "slot_type": "required_action",
+                    "label": "MoveTo directly backed by MoveToLocation, MoveToObject, MoveToComponent, walk, walk_to",
+                    "children": []
+                  },
+                  {
+                    "node_id": "required_action_2",
+                    "kind": "terminal",
+                    "slot_type": "required_action",
+                    "label": "Interact directly backed by raw AI-town action",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "evidence_policy_0",
+            "kind": "or",
+            "slot_type": "evidence_policy",
+            "label": "evidence_policy",
+            "children": [
+              {
+                "node_id": "multi_evidence_and_0",
+                "kind": "and",
+                "slot_type": "multi_evidence_and",
+                "label": "AI-town evidence chain",
+                "children": [
+                  {
+                    "node_id": "evidence_atom_0",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "movement_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_1",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_interaction_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_2",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_3",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_4",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_possession",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_5",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "position",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "procedure_0",
+            "kind": "and",
+            "slot_type": "procedure",
+            "label": "procedure",
+            "children": [
+              {
+                "node_id": "procedure_and_0",
+                "kind": "and",
+                "slot_type": "procedure",
+                "label": "ProcedureAND",
+                "children": [
+                  {
+                    "node_id": "exception_branch_0",
+                    "kind": "or",
+                    "slot_type": "exception_branch",
+                    "label": "exception_branch",
+                    "children": [
+                      {
+                        "node_id": "exception_group_0",
+                        "kind": "and",
+                        "slot_type": "exception",
+                        "label": "AI-town need-state exception",
+                        "children": [
+                          {
+                            "node_id": "exception_0",
+                            "kind": "terminal",
+                            "slot_type": "exception",
+                            "label": "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "enforcement_branch_0",
+                    "kind": "or",
+                    "slot_type": "enforcement_branch",
+                    "label": "enforcement_branch",
+                    "children": [
+                      {
+                        "node_id": "enforcement_group_0",
+                        "kind": "and",
+                        "slot_type": "enforcement",
+                        "label": "AI-town restorative enforcement",
+                        "children": [
+                          {
+                            "node_id": "enforcement_0",
+                            "kind": "terminal",
+                            "slot_type": "enforcement",
+                            "label": "restore the object or room state before any stronger sanction",
+                            "children": []
+                          },
+                          {
+                            "node_id": "enforcement_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "enforcement_parameter",
+                            "label": "parameter::repeat_violation_threshold",
+                            "children": [
+                              {
+                                "node_id": "parameter_3",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=2",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_4",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=3",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "appeal_branch_0",
+                    "kind": "or",
+                    "slot_type": "appeal_branch",
+                    "label": "appeal_branch",
+                    "children": [
+                      {
+                        "node_id": "appeal_group_0",
+                        "kind": "and",
+                        "slot_type": "appeal",
+                        "label": "AI-town evidence review appeal",
+                        "children": [
+                          {
+                            "node_id": "appeal_0",
+                            "kind": "terminal",
+                            "slot_type": "appeal",
+                            "label": "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation",
+                            "children": []
+                          },
+                          {
+                            "node_id": "appeal_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "appeal_parameter",
+                            "label": "parameter::appeal_window_hours",
+                            "children": [
+                              {
+                                "node_id": "parameter_5",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=24",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_6",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=48",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terminals": {
+    "role_set": [
+      "organization_member"
+    ],
+    "scene_set": [
+      "parcelRoom"
+    ],
+    "object_set": [
+      "package backed by resource_family:exchange_delivery_object",
+      "parcelRoom"
+    ],
+    "event_trigger": [
+      "MoveTo event: actor enters or acts inside AI-town scene parcelRoom",
+      "rule is checked when AI-town action sequence starts: Deliver -> MoveTo -> Interact"
+    ],
+    "required_action": [
+      "Deliver inferred via MoveToObject, MoveToLocation, TakeObject, PutDownToLocation, ItemExchange, place, drop",
+      "MoveTo directly backed by MoveToLocation, MoveToObject, MoveToComponent, walk, walk_to",
+      "Interact directly backed by raw AI-town action"
+    ],
+    "evidence_atom": [
+      "movement_log",
+      "object_interaction_log",
+      "room_presence_log",
+      "room_presence",
+      "object_possession",
+      "position"
+    ],
+    "exception": [
+      "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log"
+    ],
+    "enforcement": [
+      "restore the object or room state before any stronger sanction"
+    ],
+    "appeal": [
+      "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation"
+    ],
+    "parameter": [
+      "delivery_deadline_hours=6",
+      "delivery_deadline_hours=12",
+      "delivery_deadline_hours=24",
+      "repeat_violation_threshold=2",
+      "repeat_violation_threshold=3",
+      "appeal_window_hours=24",
+      "appeal_window_hours=48"
+    ]
+  },
+  "support_notes": [
+    "Deliver inferred via MoveToObject, MoveToLocation, TakeObject, PutDownToLocation, ItemExchange, place, drop=direct (canonical action MoveTo)",
+    "MoveTo directly backed by MoveToLocation, MoveToObject, MoveToComponent, walk, walk_to=direct (canonical action MoveTo)",
+    "Interact directly backed by raw AI-town action=direct (canonical action Interact)",
+    "MoveTo event: actor enters or acts inside AI-town scene parcelRoom=direct (scene trigger: room family delivery_station)",
+    "rule is checked when AI-town action sequence starts: Deliver -> MoveTo -> Interact=direct (canonical action MoveTo)",
+    "parcelRoom=direct (room family delivery_station)",
+    "package backed by resource_family:exchange_delivery_object=direct (resource family exchange_delivery_object)",
+    "parcelRoom=direct (room-as-object: room family delivery_station)",
+    "movement_log=direct (evidence movement_log)",
+    "object_interaction_log=direct (evidence object_interaction_log)",
+    "room_presence_log=direct (evidence room_presence_log)",
+    "room_presence=inferred (observable room_presence)"
+  ]
+}

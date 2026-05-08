@@ -1,0 +1,38 @@
+{
+  "config_version": "main.v2",
+  "llm": {
+    "proxy_path": "/Users/fancy/tong/test_openai.py",
+    "cheap_model": "gpt-4o-mini",
+    "strong_model": "gpt-5.1",
+    "judge_model_a": "gpt-4o-mini",
+    "judge_model_b": "gpt-4o-mini",
+    "temperature": 0.3,
+    "eval_temperature": 0.0,
+    "max_tokens": 2048,
+    "timeout_s": 45,
+    "max_retries": 1
+  },
+  "data": {
+    "goal_library": "atomic_goal_library_v2.json",
+    "fallback_goal_library": "atomic_goal_library_v1.json",
+    "world_projection": "ai_town_projection_v1.json",
+    "perturbed_projection": "world_v1_perturbed.json",
+    "references": "references_v1.jsonl"
+  },
+  "seeds": [17, 23, 42],
+  "dev": {
+    "max_goals": 16,
+    "methods": ["M", "B1", "B2"]
+  },
+  "main": {
+    "methods": ["B1", "B2", "B2-N", "B2-R", "B2-G", "B3", "B4", "B5", "M"],
+    "b2_n": 8,
+    "search_steps": 200,
+    "search_temperature": 0.08
+  },
+  "cost_caps": {
+    "warn_usd": 200.0,
+    "trim_usd": 300.0,
+    "stop_usd": 400.0
+  }
+}

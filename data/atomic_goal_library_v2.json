@@ -1,0 +1,6226 @@
+[
+  {
+    "goal_id": "GNRS-001",
+    "name": "service_coordination_attendance_01",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-002",
+    "name": "service_coordination_task_execution_02",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "cook",
+      "duty_manager",
+      "waiter"
+    ],
+    "objects": [
+      "checkin_record",
+      "checkout_record",
+      "shift"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "CheckOut",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkin_record",
+      "checkout_record",
+      "shift_schedule"
+    ],
+    "required_evidence": [
+      "checkout_log",
+      "movement_log",
+      "checkin_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-003",
+    "name": "service_coordination_attendance_03",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "duty_manager",
+      "waiter",
+      "cook"
+    ],
+    "objects": [
+      "checkout_record",
+      "shift",
+      "checkin_record"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkout_record",
+      "shift_schedule",
+      "checkin_record"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "checkin_log",
+      "checkout_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-004",
+    "name": "service_coordination_task_execution_04",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-005",
+    "name": "service_coordination_attendance_05",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "cook",
+      "duty_manager",
+      "waiter"
+    ],
+    "objects": [
+      "checkin_record",
+      "checkout_record",
+      "shift"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkin_record",
+      "checkout_record",
+      "shift_schedule"
+    ],
+    "required_evidence": [
+      "checkout_log",
+      "movement_log",
+      "checkin_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-006",
+    "name": "service_coordination_task_execution_06",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "duty_manager",
+      "waiter",
+      "cook"
+    ],
+    "objects": [
+      "checkout_record",
+      "shift",
+      "checkin_record"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "Deliver",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkout_record",
+      "shift_schedule",
+      "checkin_record"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "checkin_log",
+      "checkout_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-007",
+    "name": "service_coordination_attendance_07",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.68,
+      "efficiency": 0.84,
+      "autonomy": 0.32,
+      "safety": 0.43
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-008",
+    "name": "service_coordination_task_execution_08",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "cook",
+      "duty_manager",
+      "waiter"
+    ],
+    "objects": [
+      "checkin_record",
+      "checkout_record",
+      "shift"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.74,
+      "efficiency": 0.88,
+      "autonomy": 0.52,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "CheckOut",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkin_record",
+      "checkout_record",
+      "shift_schedule"
+    ],
+    "required_evidence": [
+      "checkout_log",
+      "movement_log",
+      "checkin_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-009",
+    "name": "service_coordination_attendance_09",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "duty_manager",
+      "waiter",
+      "cook"
+    ],
+    "objects": [
+      "checkout_record",
+      "shift",
+      "checkin_record"
+    ],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.72,
+      "efficiency": 0.88,
+      "autonomy": 0.36,
+      "safety": 0.47
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkout_record",
+      "shift_schedule",
+      "checkin_record"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "checkin_log",
+      "checkout_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-010",
+    "name": "service_coordination_task_execution_10",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.78,
+      "efficiency": 0.92,
+      "autonomy": 0.56,
+      "safety": 0.44
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-011",
+    "name": "service_coordination_attendance_11",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "cook",
+      "duty_manager",
+      "waiter"
+    ],
+    "objects": [
+      "checkin_record",
+      "checkout_record",
+      "shift"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkin_record",
+      "checkout_record",
+      "shift_schedule"
+    ],
+    "required_evidence": [
+      "checkout_log",
+      "movement_log",
+      "checkin_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-012",
+    "name": "service_coordination_task_execution_12",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "duty_manager",
+      "waiter",
+      "cook"
+    ],
+    "objects": [
+      "checkout_record",
+      "shift",
+      "checkin_record"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Deliver",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkout_record",
+      "shift_schedule",
+      "checkin_record"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "checkin_log",
+      "checkout_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-013",
+    "name": "service_coordination_attendance_13",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-014",
+    "name": "service_coordination_task_execution_14",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "cook",
+      "duty_manager",
+      "waiter"
+    ],
+    "objects": [
+      "checkin_record",
+      "checkout_record",
+      "shift"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "CheckOut",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkin_record",
+      "checkout_record",
+      "shift_schedule"
+    ],
+    "required_evidence": [
+      "checkout_log",
+      "movement_log",
+      "checkin_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-015",
+    "name": "service_coordination_attendance_15",
+    "category": "attendance",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (attendance case 15)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "duty_manager",
+      "waiter",
+      "cook"
+    ],
+    "objects": [
+      "checkout_record",
+      "shift",
+      "checkin_record"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "checkout_record",
+      "shift_schedule",
+      "checkin_record"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "checkin_log",
+      "checkout_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-016",
+    "name": "service_coordination_task_execution_16",
+    "category": "task_execution",
+    "scene_family": "service_coordination",
+    "intent": "coordinate shared service shifts with auditable arrival and closure (task_execution case 16)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant"
+    ],
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager"
+    ],
+    "objects": [
+      "shift",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record"
+    ],
+    "required_evidence": [
+      "checkin_log",
+      "checkout_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A service coordination scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "sc-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-017",
+    "name": "public_order_and_patrol_attendance_01",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-018",
+    "name": "public_order_and_patrol_task_execution_02",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Speak",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "patrol_flag",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "social_graph_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-019",
+    "name": "public_order_and_patrol_attendance_03",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "reputation",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-020",
+    "name": "public_order_and_patrol_task_execution_04",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-021",
+    "name": "public_order_and_patrol_attendance_05",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "patrol_flag",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "social_graph_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-022",
+    "name": "public_order_and_patrol_task_execution_06",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "Deliver",
+      "Patrol"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "reputation",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-023",
+    "name": "public_order_and_patrol_attendance_07",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.68,
+      "efficiency": 0.84,
+      "autonomy": 0.32,
+      "safety": 0.43
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-024",
+    "name": "public_order_and_patrol_task_execution_08",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.74,
+      "efficiency": 0.88,
+      "autonomy": 0.52,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "Speak",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "patrol_flag",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "social_graph_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-025",
+    "name": "public_order_and_patrol_attendance_09",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.72,
+      "efficiency": 0.88,
+      "autonomy": 0.36,
+      "safety": 0.47
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "reputation",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-026",
+    "name": "public_order_and_patrol_task_execution_10",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.78,
+      "efficiency": 0.92,
+      "autonomy": 0.56,
+      "safety": 0.44
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-027",
+    "name": "public_order_and_patrol_attendance_11",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "patrol_flag",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "social_graph_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-028",
+    "name": "public_order_and_patrol_task_execution_12",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Deliver",
+      "Patrol"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "reputation",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-029",
+    "name": "public_order_and_patrol_attendance_13",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-030",
+    "name": "public_order_and_patrol_task_execution_14",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "Speak",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "patrol_flag",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "social_graph_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-031",
+    "name": "public_order_and_patrol_attendance_15",
+    "category": "attendance",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (attendance case 15)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "patrol_route",
+      "public_notice"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "reputation",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-032",
+    "name": "public_order_and_patrol_task_execution_16",
+    "category": "task_execution",
+    "scene_family": "public_order_and_patrol",
+    "intent": "keep public areas orderly while preserving reviewable patrol conduct (task_execution case 16)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_notice",
+      "patrol_route"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "Patrol",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "reputation"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A public order and patrol scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "poap-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-033",
+    "name": "commerce_and_exchange_attendance_01",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "shop_clerk",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "contract",
+      "delivery_item",
+      "trade_record"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "Trade",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "contract_status",
+      "inventory",
+      "task_status"
+    ],
+    "required_evidence": [
+      "contract_log",
+      "task_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-034",
+    "name": "commerce_and_exchange_task_execution_02",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "shop_clerk"
+    ],
+    "objects": [
+      "delivery_item",
+      "trade_record",
+      "contract"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Deliver",
+      "SignContract"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "inventory",
+      "task_status",
+      "contract_status"
+    ],
+    "required_evidence": [
+      "task_log",
+      "owner_log",
+      "contract_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-035",
+    "name": "commerce_and_exchange_attendance_03",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "shop_clerk",
+      "courier"
+    ],
+    "objects": [
+      "trade_record",
+      "contract",
+      "delivery_item"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "SignContract",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "task_status",
+      "contract_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "contract_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-036",
+    "name": "commerce_and_exchange_task_execution_04",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "shop_clerk",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "contract",
+      "delivery_item",
+      "trade_record"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "Deliver",
+      "Trade"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "contract_status",
+      "inventory",
+      "task_status"
+    ],
+    "required_evidence": [
+      "contract_log",
+      "task_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-037",
+    "name": "commerce_and_exchange_attendance_05",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "shop_clerk"
+    ],
+    "objects": [
+      "delivery_item",
+      "trade_record",
+      "contract"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "CheckOut",
+      "Trade"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "inventory",
+      "task_status",
+      "contract_status"
+    ],
+    "required_evidence": [
+      "task_log",
+      "owner_log",
+      "contract_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-038",
+    "name": "commerce_and_exchange_task_execution_06",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "organization_member",
+      "shop_clerk",
+      "courier"
+    ],
+    "objects": [
+      "trade_record",
+      "contract",
+      "delivery_item"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "Deliver",
+      "SignContract"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "task_status",
+      "contract_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "contract_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-039",
+    "name": "commerce_and_exchange_attendance_07",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "shop_clerk",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "contract",
+      "delivery_item",
+      "trade_record"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.68,
+      "efficiency": 0.84,
+      "autonomy": 0.32,
+      "safety": 0.43
+    },
+    "required_actions": [
+      "Deliver",
+      "SignContract"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "contract_status",
+      "inventory",
+      "task_status"
+    ],
+    "required_evidence": [
+      "contract_log",
+      "task_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-040",
+    "name": "commerce_and_exchange_task_execution_08",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "shop_clerk"
+    ],
+    "objects": [
+      "delivery_item",
+      "trade_record",
+      "contract"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.74,
+      "efficiency": 0.88,
+      "autonomy": 0.52,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "Deliver",
+      "Trade"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "inventory",
+      "task_status",
+      "contract_status"
+    ],
+    "required_evidence": [
+      "task_log",
+      "owner_log",
+      "contract_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-041",
+    "name": "commerce_and_exchange_attendance_09",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "shop_clerk",
+      "courier"
+    ],
+    "objects": [
+      "trade_record",
+      "contract",
+      "delivery_item"
+    ],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.72,
+      "efficiency": 0.88,
+      "autonomy": 0.36,
+      "safety": 0.47
+    },
+    "required_actions": [
+      "CheckIn",
+      "CheckOut"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "task_status",
+      "contract_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "contract_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-042",
+    "name": "commerce_and_exchange_task_execution_10",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "shop_clerk",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "contract",
+      "delivery_item",
+      "trade_record"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.78,
+      "efficiency": 0.92,
+      "autonomy": 0.56,
+      "safety": 0.44
+    },
+    "required_actions": [
+      "Deliver",
+      "SignContract"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "contract_status",
+      "inventory",
+      "task_status"
+    ],
+    "required_evidence": [
+      "contract_log",
+      "task_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-043",
+    "name": "commerce_and_exchange_attendance_11",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "shop_clerk"
+    ],
+    "objects": [
+      "delivery_item",
+      "trade_record",
+      "contract"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "Trade",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "inventory",
+      "task_status",
+      "contract_status"
+    ],
+    "required_evidence": [
+      "task_log",
+      "owner_log",
+      "contract_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-044",
+    "name": "commerce_and_exchange_task_execution_12",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "organization_member",
+      "shop_clerk",
+      "courier"
+    ],
+    "objects": [
+      "trade_record",
+      "contract",
+      "delivery_item"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Deliver",
+      "Trade"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "task_status",
+      "contract_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "contract_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-045",
+    "name": "commerce_and_exchange_attendance_13",
+    "category": "attendance",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (attendance case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "shop",
+      "public_square"
+    ],
+    "roles": [
+      "shop_clerk",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "contract",
+      "delivery_item",
+      "trade_record"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "SignContract",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "contract_status",
+      "inventory",
+      "task_status"
+    ],
+    "required_evidence": [
+      "contract_log",
+      "task_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-046",
+    "name": "commerce_and_exchange_task_execution_14",
+    "category": "task_execution",
+    "scene_family": "commerce_and_exchange",
+    "intent": "make exchanges and delivery commitments verifiable before reward or transfer (task_execution case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "shop"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "shop_clerk"
+    ],
+    "objects": [
+      "delivery_item",
+      "trade_record",
+      "contract"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "Deliver",
+      "SignContract"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "inventory",
+      "task_status",
+      "contract_status"
+    ],
+    "required_evidence": [
+      "task_log",
+      "owner_log",
+      "contract_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A commerce and exchange scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cae-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-047",
+    "name": "residence_and_rest_task_execution_01",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "rest_area",
+      "personal_item",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "Speak",
+      "MoveTo"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "fatigue",
+      "owner"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-048",
+    "name": "residence_and_rest_attendance_02",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "personal_item",
+      "boundary_marker",
+      "rest_area"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.68,
+      "efficiency": 0.84,
+      "autonomy": 0.32,
+      "safety": 0.43
+    },
+    "required_actions": [
+      "MoveTo",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "fatigue",
+      "owner",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "owner_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-049",
+    "name": "residence_and_rest_task_execution_03",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "rest_area",
+      "personal_item"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.74,
+      "efficiency": 0.88,
+      "autonomy": 0.52,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "Deliver",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "owner",
+      "position",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-050",
+    "name": "residence_and_rest_attendance_04",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "rest_area",
+      "personal_item",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.72,
+      "efficiency": 0.88,
+      "autonomy": 0.36,
+      "safety": 0.47
+    },
+    "required_actions": [
+      "CheckOut",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "fatigue",
+      "owner"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-051",
+    "name": "residence_and_rest_task_execution_05",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "personal_item",
+      "boundary_marker",
+      "rest_area"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.78,
+      "efficiency": 0.92,
+      "autonomy": 0.56,
+      "safety": 0.44
+    },
+    "required_actions": [
+      "MoveTo",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "fatigue",
+      "owner",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "owner_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-052",
+    "name": "residence_and_rest_attendance_06",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "rest_area",
+      "personal_item"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.66,
+      "efficiency": 0.82,
+      "autonomy": 0.3,
+      "safety": 0.41
+    },
+    "required_actions": [
+      "MoveTo",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "owner",
+      "position",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-053",
+    "name": "residence_and_rest_task_execution_07",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "rest_area",
+      "personal_item",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.7,
+      "fairness": 0.72,
+      "efficiency": 0.86,
+      "autonomy": 0.5,
+      "safety": 0.38
+    },
+    "required_actions": [
+      "Speak",
+      "MoveTo"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "fatigue",
+      "owner"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-054",
+    "name": "residence_and_rest_attendance_08",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "personal_item",
+      "boundary_marker",
+      "rest_area"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.7,
+      "efficiency": 0.86,
+      "autonomy": 0.34,
+      "safety": 0.45
+    },
+    "required_actions": [
+      "CheckOut",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "fatigue",
+      "owner",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "owner_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-055",
+    "name": "residence_and_rest_task_execution_09",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "rest_area",
+      "personal_item"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.76,
+      "efficiency": 0.9,
+      "autonomy": 0.54,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "Deliver",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "owner",
+      "position",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-056",
+    "name": "residence_and_rest_attendance_10",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "rest_area",
+      "personal_item",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.92,
+      "fairness": 0.74,
+      "efficiency": 0.9,
+      "autonomy": 0.38,
+      "safety": 0.49
+    },
+    "required_actions": [
+      "MoveTo",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "fatigue",
+      "owner"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-057",
+    "name": "residence_and_rest_task_execution_11",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "personal_item",
+      "boundary_marker",
+      "rest_area"
+    ],
+    "preferred_values": {
+      "order": 0.68,
+      "fairness": 0.7,
+      "efficiency": 0.84,
+      "autonomy": 0.48,
+      "safety": 0.36
+    },
+    "required_actions": [
+      "MoveTo",
+      "Deliver"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "fatigue",
+      "owner",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "owner_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-058",
+    "name": "residence_and_rest_attendance_12",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "rest_area",
+      "personal_item"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.68,
+      "efficiency": 0.84,
+      "autonomy": 0.32,
+      "safety": 0.43
+    },
+    "required_actions": [
+      "CheckOut",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "owner",
+      "position",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "owner_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-059",
+    "name": "residence_and_rest_task_execution_13",
+    "category": "task_execution",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (task_execution case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "rest_area",
+      "personal_item",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.74,
+      "efficiency": 0.88,
+      "autonomy": 0.52,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "Speak",
+      "MoveTo"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "position",
+      "fatigue",
+      "owner"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "owner_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring task_execution coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-task_execution-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-060",
+    "name": "residence_and_rest_attendance_14",
+    "category": "attendance",
+    "scene_family": "residence_and_rest",
+    "intent": "protect rest and personal boundaries while allowing justified access (attendance case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "personal_item",
+      "boundary_marker",
+      "rest_area"
+    ],
+    "preferred_values": {
+      "order": 0.9,
+      "fairness": 0.72,
+      "efficiency": 0.88,
+      "autonomy": 0.36,
+      "safety": 0.47
+    },
+    "required_actions": [
+      "MoveTo",
+      "CheckIn"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "fatigue",
+      "owner",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "owner_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A residence and rest scene creates a recurring attendance coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "rar-attendance-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-061",
+    "name": "labor_and_production_property_01",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "farmer",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "crop",
+      "tool",
+      "delivery_batch"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Harvest"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "task_status",
+      "inventory",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "task_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-062",
+    "name": "labor_and_production_property_02",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "farmer"
+    ],
+    "objects": [
+      "tool",
+      "delivery_batch",
+      "crop"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Craft"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "inventory",
+      "fatigue",
+      "task_status"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-063",
+    "name": "labor_and_production_property_03",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "organization_member",
+      "farmer",
+      "courier"
+    ],
+    "objects": [
+      "delivery_batch",
+      "crop",
+      "tool"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "task_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "task_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-064",
+    "name": "labor_and_production_property_04",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "farmer",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "crop",
+      "tool",
+      "delivery_batch"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Harvest"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "task_status",
+      "inventory",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "task_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-065",
+    "name": "labor_and_production_property_05",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "farmer"
+    ],
+    "objects": [
+      "tool",
+      "delivery_batch",
+      "crop"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.9,
+      "efficiency": 0.5,
+      "autonomy": 0.46,
+      "safety": 0.59
+    },
+    "required_actions": [
+      "Craft"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "inventory",
+      "fatigue",
+      "task_status"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-066",
+    "name": "labor_and_production_property_06",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "organization_member",
+      "farmer",
+      "courier"
+    ],
+    "objects": [
+      "delivery_batch",
+      "crop",
+      "tool"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "task_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "task_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-067",
+    "name": "labor_and_production_property_07",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "farmer",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "crop",
+      "tool",
+      "delivery_batch"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Harvest"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "task_status",
+      "inventory",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "task_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-068",
+    "name": "labor_and_production_property_08",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "farmer"
+    ],
+    "objects": [
+      "tool",
+      "delivery_batch",
+      "crop"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "Craft"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "inventory",
+      "fatigue",
+      "task_status"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-069",
+    "name": "labor_and_production_property_09",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "organization_member",
+      "farmer",
+      "courier"
+    ],
+    "objects": [
+      "delivery_batch",
+      "crop",
+      "tool"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "task_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "task_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-070",
+    "name": "labor_and_production_property_10",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "farmer",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "crop",
+      "tool",
+      "delivery_batch"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.9,
+      "efficiency": 0.5,
+      "autonomy": 0.46,
+      "safety": 0.59
+    },
+    "required_actions": [
+      "Harvest"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "task_status",
+      "inventory",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "task_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-071",
+    "name": "labor_and_production_property_11",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "farmer"
+    ],
+    "objects": [
+      "tool",
+      "delivery_batch",
+      "crop"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Craft"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "inventory",
+      "fatigue",
+      "task_status"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-072",
+    "name": "labor_and_production_property_12",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "organization_member",
+      "farmer",
+      "courier"
+    ],
+    "objects": [
+      "delivery_batch",
+      "crop",
+      "tool"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "task_status",
+      "inventory"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "task_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-073",
+    "name": "labor_and_production_property_13",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "farmer",
+      "courier",
+      "organization_member"
+    ],
+    "objects": [
+      "crop",
+      "tool",
+      "delivery_batch"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "Harvest"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "task_status",
+      "inventory",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "task_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-074",
+    "name": "labor_and_production_property_14",
+    "category": "property",
+    "scene_family": "labor_and_production",
+    "intent": "make production work traceable without letting tool or crop use become unfair (property case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm"
+    ],
+    "roles": [
+      "courier",
+      "organization_member",
+      "farmer"
+    ],
+    "objects": [
+      "tool",
+      "delivery_batch",
+      "crop"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Craft"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "inventory",
+      "fatigue",
+      "task_status"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "task_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A labor and production scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "lap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-075",
+    "name": "education_and_play_property_01",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "shared_resource",
+      "learning_material",
+      "play_area"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "trust_score",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-076",
+    "name": "education_and_play_property_02",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "learning_material",
+      "play_area",
+      "shared_resource"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "reputation",
+      "position",
+      "trust_score"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-077",
+    "name": "education_and_play_property_03",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "play_area",
+      "shared_resource",
+      "learning_material"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "position",
+      "trust_score",
+      "reputation"
+    ],
+    "required_evidence": [
+      "state_log",
+      "social_graph_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-078",
+    "name": "education_and_play_property_04",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "shared_resource",
+      "learning_material",
+      "play_area"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "trust_score",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-079",
+    "name": "education_and_play_property_05",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "learning_material",
+      "play_area",
+      "shared_resource"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.9,
+      "efficiency": 0.5,
+      "autonomy": 0.46,
+      "safety": 0.59
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "reputation",
+      "position",
+      "trust_score"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-080",
+    "name": "education_and_play_property_06",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "play_area",
+      "shared_resource",
+      "learning_material"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "position",
+      "trust_score",
+      "reputation"
+    ],
+    "required_evidence": [
+      "state_log",
+      "social_graph_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-081",
+    "name": "education_and_play_property_07",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "shared_resource",
+      "learning_material",
+      "play_area"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "trust_score",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-082",
+    "name": "education_and_play_property_08",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "learning_material",
+      "play_area",
+      "shared_resource"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "reputation",
+      "position",
+      "trust_score"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-083",
+    "name": "education_and_play_property_09",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "play_area",
+      "shared_resource",
+      "learning_material"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "position",
+      "trust_score",
+      "reputation"
+    ],
+    "required_evidence": [
+      "state_log",
+      "social_graph_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-084",
+    "name": "education_and_play_property_10",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "shared_resource",
+      "learning_material",
+      "play_area"
+    ],
+    "preferred_values": {
+      "order": 0.88,
+      "fairness": 0.9,
+      "efficiency": 0.5,
+      "autonomy": 0.46,
+      "safety": 0.59
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "trust_score",
+      "reputation",
+      "position"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "movement_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-085",
+    "name": "education_and_play_property_11",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "learning_material",
+      "play_area",
+      "shared_resource"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "reputation",
+      "position",
+      "trust_score"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "state_log",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-086",
+    "name": "education_and_play_property_12",
+    "category": "property",
+    "scene_family": "education_and_play",
+    "intent": "coordinate shared learning and play resources with fair access (property case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "play_area",
+      "shared_resource",
+      "learning_material"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "position",
+      "trust_score",
+      "reputation"
+    ],
+    "required_evidence": [
+      "state_log",
+      "social_graph_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A education and play scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "eap-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-087",
+    "name": "open_space_navigation_property_01",
+    "category": "property",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (property case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "route",
+      "boundary_marker",
+      "public_path"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.82,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.51
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-088",
+    "name": "open_space_navigation_property_02",
+    "category": "property",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (property case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "public_path",
+      "route"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.44,
+      "autonomy": 0.4,
+      "safety": 0.53
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-089",
+    "name": "open_space_navigation_property_03",
+    "category": "property",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (property case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_path",
+      "route",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.86,
+      "efficiency": 0.46,
+      "autonomy": 0.42,
+      "safety": 0.55
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-090",
+    "name": "open_space_navigation_property_04",
+    "category": "property",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (property case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "route",
+      "boundary_marker",
+      "public_path"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.88,
+      "efficiency": 0.48,
+      "autonomy": 0.44,
+      "safety": 0.57
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring property coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-property-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": []
+  },
+  {
+    "goal_id": "GNRS-091",
+    "name": "open_space_navigation_mixed_05",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "public_path",
+      "route"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.74,
+      "autonomy": 0.54,
+      "safety": 0.72
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-092",
+    "name": "open_space_navigation_mixed_06",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "public_path",
+      "route",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.66,
+      "autonomy": 0.46,
+      "safety": 0.64
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-093",
+    "name": "open_space_navigation_mixed_07",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "route",
+      "boundary_marker",
+      "public_path"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.68,
+      "autonomy": 0.48,
+      "safety": 0.66
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-094",
+    "name": "open_space_navigation_mixed_08",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "public_path",
+      "route"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.78,
+      "efficiency": 0.7,
+      "autonomy": 0.5,
+      "safety": 0.68
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-095",
+    "name": "open_space_navigation_mixed_09",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "public_path",
+      "route",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.8,
+      "efficiency": 0.72,
+      "autonomy": 0.52,
+      "safety": 0.7
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-096",
+    "name": "open_space_navigation_mixed_10",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "route",
+      "boundary_marker",
+      "public_path"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.74,
+      "autonomy": 0.54,
+      "safety": 0.72
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-097",
+    "name": "open_space_navigation_mixed_11",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "territory_border"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "boundary_marker",
+      "public_path",
+      "route"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.66,
+      "autonomy": 0.46,
+      "safety": 0.64
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-098",
+    "name": "open_space_navigation_mixed_12",
+    "category": "mixed",
+    "scene_family": "open_space_navigation",
+    "intent": "keep navigation through shared spaces auditable and non-disruptive (mixed case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "territory_border",
+      "public_square"
+    ],
+    "roles": [
+      "patrol_member",
+      "organization_member"
+    ],
+    "objects": [
+      "public_path",
+      "route",
+      "boundary_marker"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.68,
+      "autonomy": 0.48,
+      "safety": 0.66
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "MoveTo"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "position"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A open space navigation scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "osn-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-099",
+    "name": "crisis_response_mixed_01",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 1)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.72,
+      "autonomy": 0.46,
+      "safety": 0.86
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-100",
+    "name": "crisis_response_mixed_02",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 2)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.74,
+      "autonomy": 0.48,
+      "safety": 0.88
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-101",
+    "name": "crisis_response_mixed_03",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 3)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.78,
+      "efficiency": 0.76,
+      "autonomy": 0.5,
+      "safety": 0.9
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "hp"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "social_graph_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-102",
+    "name": "crisis_response_mixed_04",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 4)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.8,
+      "efficiency": 0.78,
+      "autonomy": 0.52,
+      "safety": 0.92
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "hp",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-103",
+    "name": "crisis_response_mixed_05",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 5)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.8,
+      "autonomy": 0.54,
+      "safety": 0.94
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-104",
+    "name": "crisis_response_mixed_06",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 6)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.72,
+      "autonomy": 0.46,
+      "safety": 0.86
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-105",
+    "name": "crisis_response_mixed_07",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 7)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.74,
+      "autonomy": 0.48,
+      "safety": 0.88
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "hp"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "social_graph_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-106",
+    "name": "crisis_response_mixed_08",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 8)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.78,
+      "efficiency": 0.76,
+      "autonomy": 0.5,
+      "safety": 0.9
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "hp",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-107",
+    "name": "crisis_response_mixed_09",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 9)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.8,
+      "efficiency": 0.78,
+      "autonomy": 0.52,
+      "safety": 0.92
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-108",
+    "name": "crisis_response_mixed_10",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 10)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.8,
+      "autonomy": 0.54,
+      "safety": 0.94
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-109",
+    "name": "crisis_response_mixed_11",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 11)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.72,
+      "autonomy": 0.46,
+      "safety": 0.86
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "hp"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "social_graph_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-110",
+    "name": "crisis_response_mixed_12",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 12)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.74,
+      "autonomy": 0.48,
+      "safety": 0.88
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "hp",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-111",
+    "name": "crisis_response_mixed_13",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 13)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.78,
+      "efficiency": 0.76,
+      "autonomy": 0.5,
+      "safety": 0.9
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-112",
+    "name": "crisis_response_mixed_14",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 14)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.8,
+      "efficiency": 0.78,
+      "autonomy": 0.52,
+      "safety": 0.92
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-113",
+    "name": "crisis_response_mixed_15",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 15)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.8,
+      "autonomy": 0.54,
+      "safety": 0.94
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "hp"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "social_graph_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-114",
+    "name": "crisis_response_mixed_16",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 16)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.72,
+      "autonomy": 0.46,
+      "safety": 0.86
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "hp",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-115",
+    "name": "crisis_response_mixed_17",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 17)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.74,
+      "autonomy": 0.48,
+      "safety": 0.88
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-116",
+    "name": "crisis_response_mixed_18",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 18)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.78,
+      "efficiency": 0.76,
+      "autonomy": 0.5,
+      "safety": 0.9
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-117",
+    "name": "crisis_response_mixed_19",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 19)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.8,
+      "efficiency": 0.78,
+      "autonomy": 0.52,
+      "safety": 0.92
+    },
+    "required_actions": [
+      "Patrol"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "position",
+      "patrol_flag",
+      "hp"
+    ],
+    "required_evidence": [
+      "patrol_report",
+      "social_graph_log",
+      "state_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-118",
+    "name": "crisis_response_mixed_20",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 20)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "restaurant",
+      "farm"
+    ],
+    "roles": [
+      "duty_manager",
+      "organization_member",
+      "patrol_member"
+    ],
+    "objects": [
+      "safety_zone",
+      "resource_cache",
+      "incident_report"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.82,
+      "efficiency": 0.8,
+      "autonomy": 0.54,
+      "safety": 0.94
+    },
+    "required_actions": [
+      "Deliver"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "patrol_flag",
+      "hp",
+      "fatigue"
+    ],
+    "required_evidence": [
+      "social_graph_log",
+      "state_log",
+      "movement_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-119",
+    "name": "crisis_response_mixed_21",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 21)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "farm",
+      "public_square"
+    ],
+    "roles": [
+      "organization_member",
+      "patrol_member",
+      "duty_manager"
+    ],
+    "objects": [
+      "resource_cache",
+      "incident_report",
+      "safety_zone"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.74,
+      "efficiency": 0.72,
+      "autonomy": 0.46,
+      "safety": 0.86
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Trade"
+    ],
+    "required_observables": [
+      "hp",
+      "fatigue",
+      "position"
+    ],
+    "required_evidence": [
+      "state_log",
+      "movement_log",
+      "patrol_report"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  },
+  {
+    "goal_id": "GNRS-120",
+    "name": "crisis_response_mixed_22",
+    "category": "mixed",
+    "scene_family": "crisis_response",
+    "intent": "make emergency response fast, auditable, and fair under resource pressure (mixed case 22)",
+    "organization_type": "tongworld_org",
+    "scene_tags": [
+      "public_square",
+      "restaurant"
+    ],
+    "roles": [
+      "patrol_member",
+      "duty_manager",
+      "organization_member"
+    ],
+    "objects": [
+      "incident_report",
+      "safety_zone",
+      "resource_cache"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.76,
+      "efficiency": 0.74,
+      "autonomy": 0.48,
+      "safety": 0.88
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "Harvest"
+    ],
+    "required_observables": [
+      "fatigue",
+      "position",
+      "patrol_flag"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "protagonist_anchor": "tongtong_group",
+    "situation": "A crisis response scene creates a recurring mixed coordination risk.",
+    "risk_or_tension": "Ungrounded or unverifiable rules would create silent failure and unfair enforcement.",
+    "charter_target": "cr-mixed-grounded-rule",
+    "world_plausibility_note": "Generated deterministically from the v2 scene taxonomy and current world vocabulary.",
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "The goal is grounded in social coordination pressure and operational evidence.",
+    "cuv_secondary_levels": [
+      "V+"
+    ]
+  }
+]

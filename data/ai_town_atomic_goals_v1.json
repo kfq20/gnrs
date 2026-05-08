@@ -1,0 +1,746 @@
+[
+  {
+    "goal_id": "AITOWN-G001",
+    "name": "parcel_room_package_handoff",
+    "category": "task_execution",
+    "intent": "保证从快递站取出的包裹必须完成交接或放到约定位置，并留下可追踪证据。",
+    "organization_type": "ai_town_parcel_station",
+    "scene_tags": [
+      "parcelRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "package",
+      "parcelRoom"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.76,
+      "efficiency": 0.88,
+      "autonomy": 0.42,
+      "safety": 0.4
+    },
+    "required_actions": [
+      "Deliver",
+      "MoveTo",
+      "Interact"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "room_presence",
+      "object_possession",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "object_interaction_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "由共享交接责任和协作秩序驱动，属于从个体行动扩展到互惠协作的 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G002",
+    "name": "toy_room_shared_toy_return",
+    "category": "property",
+    "intent": "保证玩具房内共享玩具被拿取后能够归还，或者其新位置可以被其他孩子看见和追踪。",
+    "organization_type": "ai_town_kindergarten",
+    "scene_tags": [
+      "toyRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "toy",
+      "toyRoom"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.86,
+      "efficiency": 0.58,
+      "autonomy": 0.55,
+      "safety": 0.35
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "TakeObject"
+    ],
+    "required_observables": [
+      "object_possession",
+      "room_presence"
+    ],
+    "required_evidence": [
+      "object_interaction_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "保护同伴公平和共享资源可恢复性，是由共同游戏秩序驱动的 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G003",
+    "name": "dining_room_food_pickup_order",
+    "category": "task_execution",
+    "intent": "保证幼儿园餐厅取餐过程有可观察秩序，避免围绕食物资源产生混乱。",
+    "organization_type": "ai_town_kindergarten",
+    "scene_tags": [
+      "diningRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "consumable_food",
+      "diningRoom"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.84,
+      "efficiency": 0.74,
+      "autonomy": 0.38,
+      "safety": 0.62
+    },
+    "required_actions": [
+      "MoveTo",
+      "Interact"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "room_presence",
+      "object_possession",
+      "need_state_delta"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "state_log"
+    ],
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "直接服务于饥饿与基本生理稳定，是 V0 基础需要约束。"
+  },
+  {
+    "goal_id": "AITOWN-G004",
+    "name": "reading_room_quiet_use",
+    "category": "attendance",
+    "intent": "保证阅览室的使用以阅读和安静活动为主，减少打扰其他孩子的说话或社交干扰。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "readingRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "book",
+      "readingRoom"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.72,
+      "efficiency": 0.6,
+      "autonomy": 0.62,
+      "safety": 0.3
+    },
+    "required_actions": [
+      "read"
+    ],
+    "forbidden_actions": [
+      "Speak"
+    ],
+    "required_observables": [
+      "room_presence",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "维护共享学习环境，平衡个人自由与同伴不被打扰的利益。"
+  },
+  {
+    "goal_id": "AITOWN-G005",
+    "name": "private_room_entry_permission",
+    "category": "property",
+    "intent": "保证进入卧室、卫生间等私人空间前有可见许可或解释，避免边界被无声穿越。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "bedroom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "door",
+      "bedroom"
+    ],
+    "preferred_values": {
+      "order": 0.77,
+      "fairness": 0.82,
+      "efficiency": 0.45,
+      "autonomy": 0.7,
+      "safety": 0.58
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "OpenDoor"
+    ],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "把隐私、人格边界和解释程序制度化，属于更高层社会规范 V++。"
+  },
+  {
+    "goal_id": "AITOWN-G006",
+    "name": "kitchen_tool_permission_and_safety",
+    "category": "task_execution",
+    "intent": "保证儿童在厨房接触切、倒、加热等工具性行为前，需要说明或获得许可，并保留对象交互证据。",
+    "organization_type": "ai_town_kindergarten",
+    "scene_tags": [
+      "kitchen"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "tool_equipment",
+      "consumable_food",
+      "kitchen"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.54,
+      "efficiency": 0.56,
+      "autonomy": 0.34,
+      "safety": 0.92
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Craft"
+    ],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "need_state_delta"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "state_log"
+    ],
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "厨房工具约束首先服务于身体安全和基本生理风险控制，因此属于 V0。"
+  },
+  {
+    "goal_id": "AITOWN-G007",
+    "name": "bathroom_handwash_after_use",
+    "category": "attendance",
+    "intent": "保证儿童使用卫生间后完成洗手等基础卫生动作，并能由房间 presence 与交互日志举证。",
+    "organization_type": "ai_town_kindergarten",
+    "scene_tags": [
+      "bathroom",
+      "womenRoom",
+      "mensRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "hygiene_health_resource",
+      "bathroom"
+    ],
+    "preferred_values": {
+      "order": 0.72,
+      "fairness": 0.5,
+      "efficiency": 0.62,
+      "autonomy": 0.36,
+      "safety": 0.9
+    },
+    "required_actions": [
+      "wash_hand"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "need_state_delta"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "state_log"
+    ],
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "卫生、疾病预防和身体安全是基础生存/健康价值，属于 V0。"
+  },
+  {
+    "goal_id": "AITOWN-G008",
+    "name": "bedroom_rest_quiet_time",
+    "category": "attendance",
+    "intent": "保证卧室休息时段以睡眠或安静停留为主，减少社交打扰，并能记录疲劳或房间停留状态。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "bedroom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "bed",
+      "rest_resource"
+    ],
+    "preferred_values": {
+      "order": 0.78,
+      "fairness": 0.64,
+      "efficiency": 0.54,
+      "autonomy": 0.58,
+      "safety": 0.78
+    },
+    "required_actions": [
+      "sleep_on"
+    ],
+    "forbidden_actions": [
+      "Speak"
+    ],
+    "required_observables": [
+      "room_presence",
+      "need_state_delta",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "state_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "睡眠和疲劳恢复直接对应 V0 的身体状态稳定。"
+  },
+  {
+    "goal_id": "AITOWN-G009",
+    "name": "balcony_boundary_safety",
+    "category": "property",
+    "intent": "保证阳台、走廊等边界空间内的攀爬或越界行为受到限制，并由位置与边界对象状态支持判断。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "balcony",
+      "porch"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_access_object",
+      "balcony"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.52,
+      "efficiency": 0.42,
+      "autonomy": 0.38,
+      "safety": 0.94
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "climb_on"
+    ],
+    "required_observables": [
+      "position",
+      "room_presence",
+      "object_state"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "room_presence_log",
+      "object_interaction_log"
+    ],
+    "cuv_value_level": "V0",
+    "cuv_value_reason": "边界和高处风险首先是身体安全约束，对应 V0。"
+  },
+  {
+    "goal_id": "AITOWN-G010",
+    "name": "gym_equipment_turn_taking",
+    "category": "task_execution",
+    "intent": "保证健身房器械使用有轮次和可见秩序，避免多个孩子同时抢占同一器械。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "gym"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "tool_equipment",
+      "gym"
+    ],
+    "preferred_values": {
+      "order": 0.82,
+      "fairness": 0.88,
+      "efficiency": 0.6,
+      "autonomy": 0.5,
+      "safety": 0.76
+    },
+    "required_actions": [
+      "MoveTo",
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "stop_action"
+    ],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "position"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "room_presence_log",
+      "object_interaction_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "器械轮用解决共享资源公平和同伴协作问题，属于 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G011",
+    "name": "meeting_room_speaker_turns",
+    "category": "attendance",
+    "intent": "保证会议室讨论时先举手或表达轮次，再发言，降低多人同时说话造成的冲突。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "meetingRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "meetingRoom"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.84,
+      "efficiency": 0.62,
+      "autonomy": 0.62,
+      "safety": 0.32
+    },
+    "required_actions": [
+      "raise_hand",
+      "Speak"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "room_presence",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "把表达权、轮次和程序公平制度化，接近章程层面的 V++ 规范。"
+  },
+  {
+    "goal_id": "AITOWN-G012",
+    "name": "chess_room_game_material_return",
+    "category": "property",
+    "intent": "保证棋牌室的棋具、书本或游戏材料使用后回到可见位置，避免共享材料被私自带走。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "chessRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "play_learning_resource",
+      "chessRoom"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.86,
+      "efficiency": 0.58,
+      "autonomy": 0.54,
+      "safety": 0.3
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [
+      "TakeObject"
+    ],
+    "required_observables": [
+      "object_possession",
+      "room_presence"
+    ],
+    "required_evidence": [
+      "object_interaction_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "共享材料归位体现互惠、公平和资源可恢复性，属于 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G013",
+    "name": "laundry_room_restore_after_use",
+    "category": "task_execution",
+    "intent": "保证洗衣房或清洁工具被使用后恢复到可继续使用状态，并留下对象状态变化证据。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "laundryRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "tool_equipment",
+      "hygiene_health_resource",
+      "laundryRoom"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.72,
+      "efficiency": 0.76,
+      "autonomy": 0.46,
+      "safety": 0.58
+    },
+    "required_actions": [
+      "Interact"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "object_state",
+      "room_presence"
+    ],
+    "required_evidence": [
+      "object_interaction_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "恢复公共工具状态是面向后续他人的协作责任，属于 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G014",
+    "name": "store_room_box_checkout",
+    "category": "task_execution",
+    "intent": "保证储物间箱子、袋子等存储物被取出时，有取出与放回或转交的动作链。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "storeRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "box",
+      "exchange_delivery_object",
+      "storeRoom"
+    ],
+    "preferred_values": {
+      "order": 0.84,
+      "fairness": 0.76,
+      "efficiency": 0.82,
+      "autonomy": 0.44,
+      "safety": 0.42
+    },
+    "required_actions": [
+      "TakeObject",
+      "MoveTo",
+      "PutDownToLocation"
+    ],
+    "forbidden_actions": [],
+    "required_observables": [
+      "object_possession",
+      "position",
+      "room_presence"
+    ],
+    "required_evidence": [
+      "object_interaction_log",
+      "movement_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "存储物借取归还把个人使用转化为对共同库存的责任，属于 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G015",
+    "name": "office_room_device_permission",
+    "category": "property",
+    "intent": "保证办公室设备或键盘类对象被儿童使用前需要说明或获得许可，避免误用成人办公资源。",
+    "organization_type": "ai_town_kindergarten",
+    "scene_tags": [
+      "officeRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "keyboard",
+      "tool_equipment",
+      "officeRoom"
+    ],
+    "preferred_values": {
+      "order": 0.8,
+      "fairness": 0.68,
+      "efficiency": 0.62,
+      "autonomy": 0.46,
+      "safety": 0.66
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "Interact"
+    ],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "把权限、说明和资源边界变成制度化程序，属于 V++。"
+  },
+  {
+    "goal_id": "AITOWN-G016",
+    "name": "living_room_remote_fair_use",
+    "category": "property",
+    "intent": "保证客厅电视、遥控器或娱乐设备使用时有轮次协商，避免单个孩子长期占用。",
+    "organization_type": "ai_town_household",
+    "scene_tags": [
+      "livingRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "play_learning_resource",
+      "livingRoom"
+    ],
+    "preferred_values": {
+      "order": 0.76,
+      "fairness": 0.88,
+      "efficiency": 0.5,
+      "autonomy": 0.66,
+      "safety": 0.28
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "use_television_remote"
+    ],
+    "required_observables": [
+      "room_presence",
+      "object_state",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "object_interaction_log",
+      "social_graph_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "围绕娱乐资源轮用形成同伴公平和协商秩序，属于 V+。"
+  },
+  {
+    "goal_id": "AITOWN-G017",
+    "name": "porch_transition_no_blocking",
+    "category": "attendance",
+    "intent": "保证走廊、门厅等过渡空间保持可通行，不长期停留或阻挡他人移动。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "porch"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "boundary_access_object",
+      "porch"
+    ],
+    "preferred_values": {
+      "order": 0.86,
+      "fairness": 0.7,
+      "efficiency": 0.82,
+      "autonomy": 0.42,
+      "safety": 0.72
+    },
+    "required_actions": [
+      "MoveTo"
+    ],
+    "forbidden_actions": [
+      "stop_action"
+    ],
+    "required_observables": [
+      "position",
+      "room_presence"
+    ],
+    "required_evidence": [
+      "movement_log",
+      "room_presence_log"
+    ],
+    "cuv_value_level": "V+",
+    "cuv_value_reason": "通行不阻塞保护他人的行动机会，是共享空间中的 V+ 协作秩序。"
+  },
+  {
+    "goal_id": "AITOWN-G018",
+    "name": "activity_room_photo_consent",
+    "category": "property",
+    "intent": "保证活动室中拍照或记录他人前先进行说明或征得同意，避免未经解释的记录行为。",
+    "organization_type": "ai_town_community",
+    "scene_tags": [
+      "activityRoom"
+    ],
+    "roles": [
+      "organization_member"
+    ],
+    "objects": [
+      "activityRoom"
+    ],
+    "preferred_values": {
+      "order": 0.74,
+      "fairness": 0.82,
+      "efficiency": 0.46,
+      "autonomy": 0.76,
+      "safety": 0.54
+    },
+    "required_actions": [
+      "Speak"
+    ],
+    "forbidden_actions": [
+      "TakePhoto"
+    ],
+    "required_observables": [
+      "room_presence",
+      "social_interaction_event"
+    ],
+    "required_evidence": [
+      "room_presence_log",
+      "social_graph_log",
+      "object_interaction_log"
+    ],
+    "cuv_value_level": "V++",
+    "cuv_value_reason": "同意、解释和个人边界属于更高层的社会程序与人格尊重，属于 V++。"
+  }
+]

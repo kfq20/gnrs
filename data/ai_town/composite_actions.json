@@ -1,0 +1,300 @@
+{
+  "actions": [
+    {
+      "name": "Greet",
+      "params": [
+        {
+          "name": "target",
+          "description": "The target to interact with.",
+          "type": "string"
+        }
+      ],
+      "description": "This action enables an NPC to approach a target and greet them warmly using both verbal and non-verbal gestures.",
+      "animations": [
+        "MoveToLocation",
+        "TurnToObject",
+        "TurnToComponent",
+        "RaiseHandWithDuration",
+        "WaveHandWithDuration"
+      ]
+    },
+    {
+      "name": "ExpressDisappointment",
+      "params": [
+        {
+          "name": "duration",
+          "description": "The duration for which the NPC should express disappointment.",
+          "type": "integer"
+        }
+      ],
+      "description": "This action makes the NPC express disappointment using body language and facial expressions.",
+      "animations": [
+        "ShakeHeadWithDuration",
+        "A_Child_RM_Emotion_Despondent_Stand",
+        "IdleGesture"
+      ]
+    },
+    {
+      "name": "Celebrate",
+      "params": [
+        {
+          "name": "duration",
+          "description": "The duration for which the NPC should celebrate.",
+          "type": "integer"
+        }
+      ],
+      "description": "This action allows the NPC to express joy and excitement through various celebratory animations.",
+      "animations": [
+        "A_Child_Cheer",
+        "A_Child_RM_Applaud_N",
+        "A_Child_RM_Emotion_Happy_Stand_swing"
+      ]
+    },
+    {
+      "name": "Swing",
+      "params": [
+        {
+          "name": "object",
+          "description": "The swing object to use.",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "description": "The duration of the swinging activity.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC walks to a swing, sits down, and begins swinging back and forth in a relaxed manner.",
+      "animations": [
+        "MoveToObject",
+        "A_Swing_Start",
+        "A_Swing_Ing",
+        "A_Swing_End"
+      ]
+    },
+    {
+      "name": "Handshake",
+      "params": [
+        {
+          "name": "target",
+          "description": "The target NPC to interact with.",
+          "type": "string"
+        }
+      ],
+      "description": "This action enables an NPC to approach another character and greet them with a handshake, establishing a friendly connection.",
+      "animations": [
+        "MoveToLocation",
+        "TurnToObject",
+        "TurnToComponent",
+        "A_Child_RM_Greeting_handshakes01a"
+      ]
+    },
+    {
+      "name": "Comfort",
+      "params": [
+        {
+          "name": "target",
+          "description": "The NPC to comfort.",
+          "type": "string"
+        }
+      ],
+      "description": "This action allows the NPC to approach a friend, offer a comforting gesture like a hug, and convey empathy.",
+      "animations": [
+        "MoveToLocation",
+        "TurnToObject",
+        "TurnToComponent",
+        "A_Child_RM_hug010a"
+      ]
+    },
+    {
+      "name": "GreetWithBow",
+      "params": [
+        {
+          "name": "target",
+          "description": "The target NPC to interact with.",
+          "type": "string"
+        }
+      ],
+      "description": "This action allows an NPC to approach another character and greet them with a respectful bow.",
+      "animations": [
+        "MoveToObject",
+        "TurnToObject",
+        "TurnToComponent",
+        "A_Child_RM_Bow_L"
+      ]
+    },
+    {
+      "name": "InspectSurroundings",
+      "params": [
+        {
+          "name": "area",
+          "description": "The area the NPC should examine.",
+          "type": "string"
+        }
+      ],
+      "description": "The NPC examines their surroundings carefully by looking around and shifting body posture.",
+      "animations": [
+        "LookAtLocationWithDuration",
+        "A_Child_Stand_Waiting_LookAround_06",
+        "A_Child_Stand_Nails_02"
+      ]
+    },
+    {
+      "name": "ReactToFear",
+      "params": [
+        {
+          "name": "duration",
+          "description": "The duration for which the NPC expresses fear.",
+          "type": "integer"
+        }
+      ],
+      "description": "This action makes the NPC react to a fearful event with nervous or frightened gestures.",
+      "animations": [
+        "A_Child_Stand_Mockery_02_Fear",
+        "ShakeHead",
+        "IdleGesture"
+      ]
+    },
+    {
+      "name": "WaveGoodbye",
+      "params": [
+        {
+          "name": "duration",
+          "description": "The duration for which the NPC waves goodbye.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC waves goodbye to someone in a friendly gesture.",
+      "animations": [
+        "TurnToObject",
+        "TurnToComponent",
+        "WaveHandWithDuration",
+        "SDAS_Byebye"
+      ]
+    },
+    {
+      "name": "ClimbAndObserve",
+      "params": [
+        {
+          "name": "object",
+          "description": "The object to climb, such as a tree or ladder.",
+          "type": "string"
+        },
+        {
+          "name": "observationDuration",
+          "description": "The time spent observing from the climbed position.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC climbs an object to gain a better view and spends some time observing their surroundings.",
+      "animations": [
+        "ClimbObject",
+        "LookAtLocationWithDuration",
+        "IdleGesture",
+        "ClimbDown"
+      ]
+    },
+    {
+      "name": "ExpressFatigue",
+      "params": [
+        {
+          "name": "duration",
+          "description": "The duration for which the NPC expresses fatigue.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC expresses tiredness or exhaustion through body language, including yawning and slumping.",
+      "animations": [
+        "A_Child_Stand_Tired_06_Yawn",
+        "A_Child_Stand_Tired_02",
+        "IdleGesture"
+      ]
+    },
+    {
+      "name": "GazeAtSky",
+      "params": [
+        {
+          "name": "skyObject",
+          "description": "The sky or celestial object to gaze upwards.",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "description": "The time spent gazing at the sky.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC tilts their head upwards and gazes at the sky, displaying awe or contemplation.",
+      "animations": [
+        "TurnToLocation",
+        "LookAtLocationWithDuration",
+        "IdleGesture"
+      ]
+    },
+    {
+      "name": "HideAndPeek",
+      "params": [
+        {
+          "name": "hidingSpot",
+          "description": "The location or object used as a hiding spot.",
+          "type": "string"
+        },
+        {
+          "name": "peekDuration",
+          "description": "The time spent peeking out.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC hides behind an object, then peeks out cautiously to observe their surroundings.",
+      "animations": [
+        "MoveToObject",
+        "TurnToObject",
+        "A_Child_Stand_Waiting_LookAround_06",
+        "IdleGesture"
+      ]
+    },
+    {
+      "name": "ItemExchange",
+      "params": [
+        {
+          "name": "itemObject",
+          "description": "The item to be exchanged.",
+          "type": "string"
+        },
+        {
+          "name": "target",
+          "description": "The NPC with whom the item is exchanged.",
+          "type": "string"
+        }
+      ],
+      "description": "The NPC approaches another character to exchange an item with a sense of cooperation or trade.",
+      "animations": [
+        "MoveToObject",
+        "HandRelease",
+        "TakeObject",
+        "HandBack"
+      ]
+    },
+    {
+      "name": "TakePhoto",
+      "params": [
+        {
+          "name": "photoTarget",
+          "description": "The target or scene to be photographed.",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "description": "The time spent taking the photo.",
+          "type": "integer"
+        }
+      ],
+      "description": "The NPC takes out a camera, aims at the target, and takes a photo.",
+      "animations": [
+        "TakeObject",
+        "PointAtLocationWithDuration",
+        "HandBack"
+      ]
+    }
+  ]
+}

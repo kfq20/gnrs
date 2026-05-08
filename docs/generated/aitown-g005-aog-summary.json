@@ -1,0 +1,469 @@
+{
+  "goal_id": "AITOWN-G005",
+  "name": "private_room_entry_permission",
+  "title_zh": "私人房间进入许可 AOG 树",
+  "diagram_kind": "actual_aog_tree",
+  "intent": "保证进入卧室、卫生间等私人空间前有可见许可或解释，避免边界被无声穿越。",
+  "scene_tags": [
+    "bedroom"
+  ],
+  "objects": [
+    "door",
+    "bedroom"
+  ],
+  "required_actions": [
+    "Speak"
+  ],
+  "forbidden_actions": [
+    "OpenDoor"
+  ],
+  "required_observables": [
+    "room_presence",
+    "object_state",
+    "social_interaction_event"
+  ],
+  "required_evidence": [
+    "room_presence_log",
+    "object_interaction_log",
+    "social_graph_log"
+  ],
+  "preferred_values": {
+    "order": 0.77,
+    "fairness": 0.82,
+    "efficiency": 0.45,
+    "autonomy": 0.7,
+    "safety": 0.58
+  },
+  "score": {
+    "total": 0.979,
+    "base": 1.0,
+    "real_data_grounding": 0.9045454545454544,
+    "direct_support": 16,
+    "inferred_support": 6,
+    "missing_support": 0
+  },
+  "tree": {
+    "node_id": "root_0",
+    "kind": "clause_root",
+    "slot_type": "text_atom",
+    "label": "private_room_entry_permission",
+    "children": [
+      {
+        "node_id": "and_0",
+        "kind": "and",
+        "slot_type": "text_atom",
+        "label": "ClauseAND",
+        "children": [
+          {
+            "node_id": "scope_0",
+            "kind": "and",
+            "slot_type": "scope",
+            "label": "scope",
+            "children": [
+              {
+                "node_id": "scope_and_0",
+                "kind": "and",
+                "slot_type": "scope",
+                "label": "ScopeAND",
+                "children": [
+                  {
+                    "node_id": "role_set_group_0",
+                    "kind": "and",
+                    "slot_type": "role_set",
+                    "label": "grounded roles",
+                    "children": [
+                      {
+                        "node_id": "role_set_0",
+                        "kind": "terminal",
+                        "slot_type": "role_set",
+                        "label": "organization_member",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "scene_set_group_0",
+                    "kind": "and",
+                    "slot_type": "scene_set",
+                    "label": "AI-town grounded scenes",
+                    "children": [
+                      {
+                        "node_id": "scene_set_0",
+                        "kind": "terminal",
+                        "slot_type": "scene_set",
+                        "label": "bedroom_1",
+                        "children": []
+                      },
+                      {
+                        "node_id": "scene_set_1",
+                        "kind": "terminal",
+                        "slot_type": "scene_set",
+                        "label": "bedroom_0",
+                        "children": []
+                      },
+                      {
+                        "node_id": "scene_set_2",
+                        "kind": "terminal",
+                        "slot_type": "scene_set",
+                        "label": "bedroom_2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "object_set_group_0",
+                    "kind": "and",
+                    "slot_type": "object_set",
+                    "label": "AI-town resource objects",
+                    "children": [
+                      {
+                        "node_id": "object_set_0",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "door backed by resource_family:boundary_access_object",
+                        "children": []
+                      },
+                      {
+                        "node_id": "object_set_1",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "bedroom",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "trigger_0",
+            "kind": "or",
+            "slot_type": "trigger",
+            "label": "trigger",
+            "children": [
+              {
+                "node_id": "event_trigger_0",
+                "kind": "and",
+                "slot_type": "event_trigger",
+                "label": "AI-town event trigger",
+                "children": [
+                  {
+                    "node_id": "event_trigger_1",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "MoveTo event: actor enters or acts inside AI-town scene bedroom_1, bedroom_0, bedroom_2",
+                    "children": []
+                  },
+                  {
+                    "node_id": "event_trigger_2",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "rule is checked when AI-town action sequence starts: Speak",
+                    "children": []
+                  },
+                  {
+                    "node_id": "event_trigger_3",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "rule is checked before forbidden AI-town action: OpenDoor",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "norm_body_0",
+            "kind": "or",
+            "slot_type": "norm_body",
+            "label": "norm_body",
+            "children": [
+              {
+                "node_id": "mixed_norm_0",
+                "kind": "and",
+                "slot_type": "mixed_norm",
+                "label": "AI-town mixed norm",
+                "children": [
+                  {
+                    "node_id": "text_atom_0",
+                    "kind": "terminal",
+                    "slot_type": "text_atom",
+                    "label": "AI-town obligation and prohibition are both active",
+                    "children": []
+                  },
+                  {
+                    "node_id": "required_action_0",
+                    "kind": "terminal",
+                    "slot_type": "required_action",
+                    "label": "Speak directly backed by speak, Greet, Handshake, Comfort, GreetWithBow",
+                    "children": []
+                  },
+                  {
+                    "node_id": "forbidden_action_0",
+                    "kind": "terminal",
+                    "slot_type": "forbidden_action",
+                    "label": "OpenDoor directly backed by raw AI-town action",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "evidence_policy_0",
+            "kind": "or",
+            "slot_type": "evidence_policy",
+            "label": "evidence_policy",
+            "children": [
+              {
+                "node_id": "multi_evidence_and_0",
+                "kind": "and",
+                "slot_type": "multi_evidence_and",
+                "label": "AI-town evidence chain",
+                "children": [
+                  {
+                    "node_id": "evidence_atom_0",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_1",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_interaction_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_2",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "social_graph_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_3",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_4",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_state",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_5",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "social_interaction_event",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "procedure_0",
+            "kind": "and",
+            "slot_type": "procedure",
+            "label": "procedure",
+            "children": [
+              {
+                "node_id": "procedure_and_0",
+                "kind": "and",
+                "slot_type": "procedure",
+                "label": "ProcedureAND",
+                "children": [
+                  {
+                    "node_id": "exception_branch_0",
+                    "kind": "or",
+                    "slot_type": "exception_branch",
+                    "label": "exception_branch",
+                    "children": [
+                      {
+                        "node_id": "exception_group_0",
+                        "kind": "and",
+                        "slot_type": "exception",
+                        "label": "AI-town need-state exception",
+                        "children": [
+                          {
+                            "node_id": "exception_0",
+                            "kind": "terminal",
+                            "slot_type": "exception",
+                            "label": "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "enforcement_branch_0",
+                    "kind": "or",
+                    "slot_type": "enforcement_branch",
+                    "label": "enforcement_branch",
+                    "children": [
+                      {
+                        "node_id": "enforcement_group_0",
+                        "kind": "and",
+                        "slot_type": "enforcement",
+                        "label": "AI-town restorative enforcement",
+                        "children": [
+                          {
+                            "node_id": "enforcement_0",
+                            "kind": "terminal",
+                            "slot_type": "enforcement",
+                            "label": "restore the object or room state before any stronger sanction",
+                            "children": []
+                          },
+                          {
+                            "node_id": "enforcement_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "enforcement_parameter",
+                            "label": "parameter::repeat_violation_threshold",
+                            "children": [
+                              {
+                                "node_id": "parameter_0",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=2",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_1",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=3",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "appeal_branch_0",
+                    "kind": "or",
+                    "slot_type": "appeal_branch",
+                    "label": "appeal_branch",
+                    "children": [
+                      {
+                        "node_id": "appeal_group_0",
+                        "kind": "and",
+                        "slot_type": "appeal",
+                        "label": "AI-town evidence review appeal",
+                        "children": [
+                          {
+                            "node_id": "appeal_0",
+                            "kind": "terminal",
+                            "slot_type": "appeal",
+                            "label": "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation",
+                            "children": []
+                          },
+                          {
+                            "node_id": "appeal_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "appeal_parameter",
+                            "label": "parameter::appeal_window_hours",
+                            "children": [
+                              {
+                                "node_id": "parameter_2",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=24",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_3",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=48",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terminals": {
+    "role_set": [
+      "organization_member"
+    ],
+    "scene_set": [
+      "bedroom_1",
+      "bedroom_0",
+      "bedroom_2"
+    ],
+    "object_set": [
+      "door backed by resource_family:boundary_access_object",
+      "bedroom"
+    ],
+    "event_trigger": [
+      "MoveTo event: actor enters or acts inside AI-town scene bedroom_1, bedroom_0, bedroom_2",
+      "rule is checked when AI-town action sequence starts: Speak",
+      "rule is checked before forbidden AI-town action: OpenDoor"
+    ],
+    "text_atom": [
+      "AI-town obligation and prohibition are both active"
+    ],
+    "required_action": [
+      "Speak directly backed by speak, Greet, Handshake, Comfort, GreetWithBow"
+    ],
+    "forbidden_action": [
+      "OpenDoor directly backed by raw AI-town action"
+    ],
+    "evidence_atom": [
+      "room_presence_log",
+      "object_interaction_log",
+      "social_graph_log",
+      "room_presence",
+      "object_state",
+      "social_interaction_event"
+    ],
+    "exception": [
+      "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log"
+    ],
+    "enforcement": [
+      "restore the object or room state before any stronger sanction"
+    ],
+    "appeal": [
+      "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation"
+    ],
+    "parameter": [
+      "repeat_violation_threshold=2",
+      "repeat_violation_threshold=3",
+      "appeal_window_hours=24",
+      "appeal_window_hours=48"
+    ]
+  },
+  "support_notes": [
+    "Speak directly backed by speak, Greet, Handshake, Comfort, GreetWithBow=direct (canonical action Speak)",
+    "OpenDoor directly backed by raw AI-town action=direct (raw/direct action OpenDoor)",
+    "MoveTo event: actor enters or acts inside AI-town scene bedroom_1, bedroom_0, bedroom_2=direct (scene trigger: room family private_living)",
+    "rule is checked when AI-town action sequence starts: Speak=direct (canonical action Speak)",
+    "rule is checked before forbidden AI-town action: OpenDoor=direct (raw/direct action OpenDoor)",
+    "bedroom_1=direct (room family private_living)",
+    "bedroom_0=direct (room family private_living)",
+    "bedroom_2=direct (room family private_living)",
+    "door backed by resource_family:boundary_access_object=direct (resource family boundary_access_object)",
+    "bedroom=direct (resource type bed)",
+    "room_presence_log=direct (evidence room_presence_log)",
+    "object_interaction_log=direct (evidence object_interaction_log)"
+  ]
+}

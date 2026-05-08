@@ -1,0 +1,435 @@
+{
+  "goal_id": "AITOWN-G002",
+  "name": "toy_room_shared_toy_return",
+  "title_zh": "玩具房共享玩具归还 AOG 树",
+  "diagram_kind": "actual_aog_tree",
+  "intent": "保证玩具房内共享玩具被拿取后能够归还，或者其新位置可以被其他孩子看见和追踪。",
+  "scene_tags": [
+    "toyRoom"
+  ],
+  "objects": [
+    "toy",
+    "toyRoom"
+  ],
+  "required_actions": [
+    "Interact"
+  ],
+  "forbidden_actions": [
+    "TakeObject"
+  ],
+  "required_observables": [
+    "object_possession",
+    "room_presence"
+  ],
+  "required_evidence": [
+    "object_interaction_log",
+    "room_presence_log"
+  ],
+  "preferred_values": {
+    "order": 0.78,
+    "fairness": 0.86,
+    "efficiency": 0.58,
+    "autonomy": 0.55,
+    "safety": 0.35
+  },
+  "score": {
+    "total": 0.9773529411764706,
+    "base": 1.0,
+    "real_data_grounding": 0.8970588235294119,
+    "direct_support": 12,
+    "inferred_support": 5,
+    "missing_support": 0
+  },
+  "tree": {
+    "node_id": "root_0",
+    "kind": "clause_root",
+    "slot_type": "text_atom",
+    "label": "toy_room_shared_toy_return",
+    "children": [
+      {
+        "node_id": "and_0",
+        "kind": "and",
+        "slot_type": "text_atom",
+        "label": "ClauseAND",
+        "children": [
+          {
+            "node_id": "scope_0",
+            "kind": "and",
+            "slot_type": "scope",
+            "label": "scope",
+            "children": [
+              {
+                "node_id": "scope_and_0",
+                "kind": "and",
+                "slot_type": "scope",
+                "label": "ScopeAND",
+                "children": [
+                  {
+                    "node_id": "role_set_group_0",
+                    "kind": "and",
+                    "slot_type": "role_set",
+                    "label": "grounded roles",
+                    "children": [
+                      {
+                        "node_id": "role_set_0",
+                        "kind": "terminal",
+                        "slot_type": "role_set",
+                        "label": "organization_member",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "scene_set_group_0",
+                    "kind": "and",
+                    "slot_type": "scene_set",
+                    "label": "AI-town grounded scenes",
+                    "children": [
+                      {
+                        "node_id": "scene_set_0",
+                        "kind": "terminal",
+                        "slot_type": "scene_set",
+                        "label": "toyRoom",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "object_set_group_0",
+                    "kind": "and",
+                    "slot_type": "object_set",
+                    "label": "AI-town resource objects",
+                    "children": [
+                      {
+                        "node_id": "object_set_0",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "toy backed by resource_family:play_learning_resource",
+                        "children": []
+                      },
+                      {
+                        "node_id": "object_set_1",
+                        "kind": "terminal",
+                        "slot_type": "object_set",
+                        "label": "toyRoom",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "trigger_0",
+            "kind": "or",
+            "slot_type": "trigger",
+            "label": "trigger",
+            "children": [
+              {
+                "node_id": "event_trigger_0",
+                "kind": "and",
+                "slot_type": "event_trigger",
+                "label": "AI-town event trigger",
+                "children": [
+                  {
+                    "node_id": "event_trigger_1",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "MoveTo event: actor enters or acts inside AI-town scene toyRoom",
+                    "children": []
+                  },
+                  {
+                    "node_id": "event_trigger_2",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "rule is checked when AI-town action sequence starts: Interact",
+                    "children": []
+                  },
+                  {
+                    "node_id": "event_trigger_3",
+                    "kind": "terminal",
+                    "slot_type": "event_trigger",
+                    "label": "rule is checked before forbidden AI-town action: TakeObject",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "norm_body_0",
+            "kind": "or",
+            "slot_type": "norm_body",
+            "label": "norm_body",
+            "children": [
+              {
+                "node_id": "mixed_norm_0",
+                "kind": "and",
+                "slot_type": "mixed_norm",
+                "label": "AI-town mixed norm",
+                "children": [
+                  {
+                    "node_id": "text_atom_0",
+                    "kind": "terminal",
+                    "slot_type": "text_atom",
+                    "label": "AI-town obligation and prohibition are both active",
+                    "children": []
+                  },
+                  {
+                    "node_id": "required_action_0",
+                    "kind": "terminal",
+                    "slot_type": "required_action",
+                    "label": "Interact directly backed by raw AI-town action",
+                    "children": []
+                  },
+                  {
+                    "node_id": "forbidden_action_0",
+                    "kind": "terminal",
+                    "slot_type": "forbidden_action",
+                    "label": "TakeObject directly backed by raw AI-town action",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "evidence_policy_0",
+            "kind": "or",
+            "slot_type": "evidence_policy",
+            "label": "evidence_policy",
+            "children": [
+              {
+                "node_id": "multi_evidence_and_0",
+                "kind": "and",
+                "slot_type": "multi_evidence_and",
+                "label": "AI-town evidence chain",
+                "children": [
+                  {
+                    "node_id": "evidence_atom_0",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_interaction_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_1",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence_log",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_2",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "object_possession",
+                    "children": []
+                  },
+                  {
+                    "node_id": "evidence_atom_3",
+                    "kind": "terminal",
+                    "slot_type": "evidence_atom",
+                    "label": "room_presence",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "procedure_0",
+            "kind": "and",
+            "slot_type": "procedure",
+            "label": "procedure",
+            "children": [
+              {
+                "node_id": "procedure_and_0",
+                "kind": "and",
+                "slot_type": "procedure",
+                "label": "ProcedureAND",
+                "children": [
+                  {
+                    "node_id": "exception_branch_0",
+                    "kind": "or",
+                    "slot_type": "exception_branch",
+                    "label": "exception_branch",
+                    "children": [
+                      {
+                        "node_id": "exception_group_0",
+                        "kind": "and",
+                        "slot_type": "exception",
+                        "label": "AI-town need-state exception",
+                        "children": [
+                          {
+                            "node_id": "exception_0",
+                            "kind": "terminal",
+                            "slot_type": "exception",
+                            "label": "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "enforcement_branch_0",
+                    "kind": "or",
+                    "slot_type": "enforcement_branch",
+                    "label": "enforcement_branch",
+                    "children": [
+                      {
+                        "node_id": "enforcement_group_0",
+                        "kind": "and",
+                        "slot_type": "enforcement",
+                        "label": "AI-town restorative enforcement",
+                        "children": [
+                          {
+                            "node_id": "enforcement_0",
+                            "kind": "terminal",
+                            "slot_type": "enforcement",
+                            "label": "restore the object or room state before any stronger sanction",
+                            "children": []
+                          },
+                          {
+                            "node_id": "enforcement_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "enforcement_parameter",
+                            "label": "parameter::repeat_violation_threshold",
+                            "children": [
+                              {
+                                "node_id": "parameter_0",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=2",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_1",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "repeat_violation_threshold=3",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "appeal_branch_0",
+                    "kind": "or",
+                    "slot_type": "appeal_branch",
+                    "label": "appeal_branch",
+                    "children": [
+                      {
+                        "node_id": "appeal_group_0",
+                        "kind": "and",
+                        "slot_type": "appeal",
+                        "label": "AI-town evidence review appeal",
+                        "children": [
+                          {
+                            "node_id": "appeal_0",
+                            "kind": "terminal",
+                            "slot_type": "appeal",
+                            "label": "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation",
+                            "children": []
+                          },
+                          {
+                            "node_id": "appeal_parameter_branch_0",
+                            "kind": "or",
+                            "slot_type": "appeal_parameter",
+                            "label": "parameter::appeal_window_hours",
+                            "children": [
+                              {
+                                "node_id": "parameter_2",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=24",
+                                "children": []
+                              },
+                              {
+                                "node_id": "parameter_3",
+                                "kind": "terminal",
+                                "slot_type": "parameter",
+                                "label": "appeal_window_hours=48",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terminals": {
+    "role_set": [
+      "organization_member"
+    ],
+    "scene_set": [
+      "toyRoom"
+    ],
+    "object_set": [
+      "toy backed by resource_family:play_learning_resource",
+      "toyRoom"
+    ],
+    "event_trigger": [
+      "MoveTo event: actor enters or acts inside AI-town scene toyRoom",
+      "rule is checked when AI-town action sequence starts: Interact",
+      "rule is checked before forbidden AI-town action: TakeObject"
+    ],
+    "text_atom": [
+      "AI-town obligation and prohibition are both active"
+    ],
+    "required_action": [
+      "Interact directly backed by raw AI-town action"
+    ],
+    "forbidden_action": [
+      "TakeObject directly backed by raw AI-town action"
+    ],
+    "evidence_atom": [
+      "object_interaction_log",
+      "room_presence_log",
+      "object_possession",
+      "room_presence"
+    ],
+    "exception": [
+      "fatigue, hunger, thirst, or blocked movement can be reviewed through state_log and room_presence_log"
+    ],
+    "enforcement": [
+      "restore the object or room state before any stronger sanction"
+    ],
+    "appeal": [
+      "review movement_log, room_presence_log, object_interaction_log, and the actor's Speak explanation"
+    ],
+    "parameter": [
+      "repeat_violation_threshold=2",
+      "repeat_violation_threshold=3",
+      "appeal_window_hours=24",
+      "appeal_window_hours=48"
+    ]
+  },
+  "support_notes": [
+    "Interact directly backed by raw AI-town action=direct (canonical action Interact)",
+    "TakeObject directly backed by raw AI-town action=direct (raw/direct action TakeObject)",
+    "MoveTo event: actor enters or acts inside AI-town scene toyRoom=direct (scene trigger: room family learning_and_public_activity)",
+    "rule is checked when AI-town action sequence starts: Interact=direct (canonical action Interact)",
+    "rule is checked before forbidden AI-town action: TakeObject=direct (raw/direct action TakeObject)",
+    "toyRoom=direct (room family learning_and_public_activity)",
+    "toy backed by resource_family:play_learning_resource=direct (resource family play_learning_resource)",
+    "toyRoom=direct (resource type toy)",
+    "object_interaction_log=direct (evidence object_interaction_log)",
+    "room_presence_log=direct (evidence room_presence_log)",
+    "object_possession=inferred (observable object_possession)",
+    "room_presence=inferred (observable room_presence)"
+  ]
+}

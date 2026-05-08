@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TongWorld 章程生成 · Demo</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">通</span>
+    <div>
+      <h1>TongWorld 章程生成 · 阶段 1-2 走通验证</h1>
+      <p class="sub">原子目标库（阶段 1）→ 章程要素映射（阶段 2）→ AOG 装配粘合区（阶段 2.5 → 衔接阶段 3）</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>原子目标
+      <select id="goal-select"></select>
+    </label>
+    <button id="run-btn">▶ 运行流程</button>
+  </div>
+</header>
+
+<section class="project-roadmap" aria-label="项目进度">
+  <div class="roadmap-head">
+    <span class="roadmap-title">📅 项目进度卷轴</span>
+    <span class="roadmap-date">今日 2026/04/29 · 阶段 2 进行中（剩余 9 天）</span>
+  </div>
+  <ol class="roadmap-list">
+    <li class="rm-item done">
+      <span class="rm-num">1</span>
+      <div class="rm-body">
+        <div class="rm-line"><b>原子管理目标库</b><span class="rm-period">4/10 - 4/23</span><span class="rm-status">✅ 已完成</span></div>
+        <div class="rm-deliv">20+ 条原子目标样例 · 目标 schema · 分类清单</div>
+      </div>
+    </li>
+    <li class="rm-item current">
+      <span class="rm-num">2</span>
+      <div class="rm-body">
+        <div class="rm-line"><b>TongWorld 章程环境约束模型</b><span class="rm-period">4/24 - 5/7</span><span class="rm-status">⏳ 进行中</span></div>
+        <div class="rm-deliv">环境约束数据文件 · 章程要素—环境映射表 · 可执行性 / 可举证性约束说明</div>
+      </div>
+    </li>
+    <li class="rm-item next">
+      <span class="rm-num">3</span>
+      <div class="rm-body">
+        <div class="rm-line"><b>组织章程 AOG 原型</b><span class="rm-period">5/8 - 5/21</span><span class="rm-status">· 即将开始</span></div>
+        <div class="rm-deliv">AOG 表示代码原型 · 设计文档 · 典型条款实例图</div>
+      </div>
+    </li>
+    <li class="rm-item">
+      <span class="rm-num">4</span>
+      <div class="rm-body">
+        <div class="rm-line"><b>组织章程生成 Demo</b><span class="rm-period">5/22 - 6/11</span><span class="rm-status">· 待启动</span></div>
+        <div class="rm-deliv">候选生成 · AOG 组装 · 评分与搜索 · 可运行 Demo</div>
+      </div>
+    </li>
+    <li class="rm-item">
+      <span class="rm-num">5</span>
+      <div class="rm-body">
+        <div class="rm-line"><b>20 类原子目标章程结果集</b><span class="rm-period">6/12 - 6/30</span><span class="rm-status">· 待启动</span></div>
+        <div class="rm-deliv">20+ 条原子目标对应章程条款 · 阶段案例结果表 · 汇报材料</div>
+      </div>
+    </li>
+  </ol>
+  <p class="roadmap-foot">
+    <b>本 Demo 当前展示范围：</b>阶段 1 + 阶段 2 已交付内容，并以阶段 2.5「初始 AOG 装配」作为粘合区，验证与阶段 3 的接口可衔接。
+    阶段 3 的 AOG 原型完善、阶段 4 的搜索算子与 LLM 章程渲染，将在后续展示。
+  </p>
+</section>
+
+<nav class="stage-strip">
+  <button class="stage-chip" data-stage="1"><span class="num">1</span><span>原子目标 + 环境约束</span></button>
+  <span class="strip-arrow">→</span>
+  <button class="stage-chip" data-stage="2"><span class="num">2</span><span>章程要素映射（候选）</span></button>
+  <span class="strip-arrow">→</span>
+  <button class="stage-chip" data-stage="3"><span class="num">3</span><span>初始 AOG 装配（粘合区）</span></button>
+</nav>
+
+<main id="stages">
+
+  <section class="stage" data-stage="1">
+    <header class="stage-head">
+      <h2><span class="num">1</span> 原子目标 + 环境约束
+        <button class="info-btn" data-info="1" title="展开过程说明">ⓘ 这是什么</button>
+      </h2>
+      <button class="next-btn" data-next="2">下一阶段 →</button>
+    </header>
+    <div class="info-panel" data-info-panel="1" hidden></div>
+    <div class="stage-body two-col">
+      <div class="card">
+        <h3>原子目标</h3>
+        <table class="goal-table" id="goal-table"></table>
+        <h4>preferred_values</h4>
+        <div class="value-bars" id="value-bars"></div>
+      </div>
+      <div class="card">
+        <h3>环境约束 (environment_constraints_v1.json)</h3>
+        <ul class="constraints" id="constraints-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="2">
+    <header class="stage-head">
+      <h2><span class="num">2</span> 候选生成 · candidate generators
+        <button class="info-btn" data-info="2" title="展开过程说明">ⓘ 这是什么</button>
+      </h2>
+      <button class="next-btn" data-next="3">下一阶段 →</button>
+    </header>
+    <div class="info-panel" data-info-panel="2" hidden></div>
+    <div class="stage-body">
+      <div class="card">
+        <p class="muted">每个 slot 由 candidate generators 从 world model + goal 推导出多个候选，附带 score_hint。</p>
+        <div id="candidates-grid" class="candidates-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="3">
+    <header class="stage-head">
+      <h2><span class="num">3</span> 初始 AOG 装配 · 阶段 2.5 粘合区
+        <button class="info-btn" data-info="3" title="展开过程说明">ⓘ 这是什么</button>
+      </h2>
+      <button id="restart-btn" class="next-btn">↻ 重新开始</button>
+    </header>
+    <div class="info-panel" data-info-panel="3" hidden></div>
+
+    <div class="bridge-banner">
+      <div class="bridge-row">
+        <div class="bridge-step done"><span class="bn">2</span><span>环境约束 + 章程要素映射</span><span class="bn-tag">阶段 2 · 进行中</span></div>
+        <div class="bridge-arrow">→</div>
+        <div class="bridge-step current"><span class="bn">2.5</span><span>初始 AOG 装配（本区）</span><span class="bn-tag">粘合验证</span></div>
+        <div class="bridge-arrow">→</div>
+        <div class="bridge-step next"><span class="bn">3</span><span>章程 AOG 原型完善</span><span class="bn-tag">5/8 起</span></div>
+      </div>
+      <p class="bridge-note">
+        本区不是阶段 3 的最终交付，而是<b>阶段 2 产出 → 阶段 3 工作</b>之间的接口验证：
+        阶段 2 给出的环境约束（角色 / 动作 / 证据 / 场景）和章程要素映射，
+        在本区被装配成可视化的 AOG 实例，证明两阶段在接口层走得通；
+        阶段 3 接手后会完善 AOG 表示能力（如更丰富的算子、价值向量、参数节点）。
+      </p>
+    </div>
+
+    <div class="stage-body two-col">
+      <div class="card aog-card">
+        <div class="aog-card-head">
+          <h3>初始 AOG <span class="muted small" id="aog-stats"></span></h3>
+          <div class="layout-toggle" role="tablist" aria-label="AOG 布局">
+            <button class="layout-btn active" data-layout="tree">树状</button>
+            <button class="layout-btn" data-layout="force">力导向</button>
+          </div>
+        </div>
+
+        <div class="aog-summary" id="aog-summary">
+          <div class="aog-summary-head">📖 本条 AOG 读起来是</div>
+          <div class="aog-summary-body" id="aog-summary-body">
+            <span class="muted">运行 pipeline 后会在这里出现整条章程的白话总括。</span>
+          </div>
+        </div>
+
+        <details class="aog-subtrees">
+          <summary>5 个子树分别在说什么（点击展开）</summary>
+          <div id="aog-subtrees-body" class="subtree-list"></div>
+        </details>
+
+        <details class="aog-legend" open>
+          <summary>节点类型图例（点击折叠）</summary>
+          <table class="legend-table">
+            <thead><tr><th>种类</th><th>含义</th><th>子节点关系</th><th>例</th></tr></thead>
+            <tbody>
+              <tr><td><i class="dot kind-clause_root"></i> root</td><td>条款根节点</td><td>整个章程的入口</td><td>《attendance 第 TWG-001 条》</td></tr>
+              <tr><td><i class="dot kind-and"></i> AND</td><td>全选节点</td><td>子节点 <b>都要</b> 满足</td><td>「适用范围」= 角色 ∧ 场景 ∧ 物件</td></tr>
+              <tr><td><i class="dot kind-or"></i> OR</td><td>分支选择节点</td><td>按 selection_mode 择一 / 选一组 / 可选</td><td>「触发」可以是 event / time / state 三选一</td></tr>
+              <tr><td><i class="dot kind-terminal"></i> terminal</td><td>终端叶子</td><td>承载具体内容（payload）</td><td>角色名 waiter / 动作 CheckIn / 证据 checkin_log</td></tr>
+            </tbody>
+          </table>
+          <div class="legend-hint">
+            鼠标悬浮节点可看完整说明 · 选中节点会在右侧显示详情 · 拖动 / 缩放都支持
+          </div>
+        </details>
+
+        <svg id="aog-svg"></svg>
+
+        <div id="aog-node-detail" class="node-detail muted small">
+          点击图中任意节点 → 显示该节点的 slot/kind/父子关系/payload
+        </div>
+      </div>
+      <div class="card">
+        <h3>初始打分</h3>
+        <div id="initial-breakdown" class="breakdown"></div>
+        <div id="initial-violations" class="violations"></div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<div id="loading" class="loading hidden">
+  <div class="spinner"></div>
+  <p>运行 pipeline 中…</p>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

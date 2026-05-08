@@ -1,0 +1,567 @@
+{
+  "metadata": {
+    "name": "TongWorld 章程环境约束模型",
+    "version": "v1",
+    "phase": "4/24-5/7",
+    "purpose": "为第一阶段原子管理目标库之后的章程生成提供环境约束底座。",
+    "source_goal_library": "data/atomic_goal_library_v1.json",
+    "world_model": "data/world_model.json"
+  },
+  "formalism": {
+    "world_tuple": "W = (R, A, O, E, S)",
+    "constraint_tuple": "K_f = (R_f, A_f, O_f, E_f, S_f)",
+    "goal_demand": "D(g) = (R_g, A_g, O_g, E_g, S_g)",
+    "executability_indicator": "Exec(g, W) = I(R_g ⊆ R) · I(A_g ⊆ A) · I(O_g ⊆ O) · I(S_g ⊆ S)",
+    "evidentiary_indicator": "Ev(g, W) = I(O_g ⊆ O) · I(E_g ⊆ E)",
+    "coverage_ratio": "Cov(g, W) = (|R_g∩R| + |A_g∩A| + |O_g∩O| + |E_g∩E| + |S_g∩S|) / (|R_g| + |A_g| + |O_g| + |E_g| + |S_g|)"
+  },
+  "world_vocab_snapshot": {
+    "roles": [
+      "waiter",
+      "cook",
+      "duty_manager",
+      "farmer",
+      "courier",
+      "patrol_member",
+      "shop_clerk",
+      "organization_member"
+    ],
+    "actions": [
+      "MoveTo",
+      "Interact",
+      "Craft",
+      "Speak",
+      "Patrol",
+      "Trade",
+      "SignContract",
+      "PublishTask",
+      "CheckIn",
+      "CheckOut",
+      "Harvest",
+      "Deliver"
+    ],
+    "observables": [
+      "hp",
+      "fatigue",
+      "thirst",
+      "position",
+      "inventory",
+      "owner",
+      "task_status",
+      "trust_score",
+      "reputation",
+      "contract_status",
+      "shift_schedule",
+      "checkin_record",
+      "checkout_record",
+      "patrol_flag"
+    ],
+    "evidence_channels": [
+      "movement_log",
+      "state_log",
+      "owner_log",
+      "task_log",
+      "contract_log",
+      "checkin_log",
+      "checkout_log",
+      "patrol_report",
+      "social_graph_log"
+    ],
+    "scenes": [
+      "restaurant",
+      "farm",
+      "shop",
+      "public_square",
+      "territory_border"
+    ],
+    "organization_types": [
+      "restaurant_org",
+      "farm_org",
+      "patrol_org",
+      "trade_org"
+    ]
+  },
+  "constraint_families": {
+    "attendance_presence": {
+      "description": "到岗、签到、签退、岗位覆盖等出勤与在岗约束。",
+      "goal_ids": [
+        "TWG-P001",
+        "TWG-P002",
+        "TWG-P009",
+        "TWG-P010"
+      ],
+      "scene_families": [
+        "public_order_and_patrol",
+        "service_coordination"
+      ],
+      "charter_focus": [
+        "Scope",
+        "Trigger",
+        "NormBody",
+        "EvidencePolicy"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "cook",
+          "duty_manager",
+          "organization_member",
+          "patrol_member",
+          "waiter"
+        ],
+        "actions": [
+          "CheckIn",
+          "CheckOut",
+          "Patrol",
+          "Speak"
+        ],
+        "observables": [
+          "checkin_record",
+          "checkout_record",
+          "patrol_flag",
+          "position",
+          "shift_schedule",
+          "task_status"
+        ],
+        "evidence_channels": [
+          "checkin_log",
+          "checkout_log",
+          "movement_log",
+          "patrol_report",
+          "social_graph_log"
+        ],
+        "scenes": [
+          "public_square",
+          "restaurant",
+          "territory_border"
+        ],
+        "objects": [
+          "checkin_record",
+          "checkout_record",
+          "patrol_flag",
+          "patrol_route",
+          "service_station",
+          "shift",
+          "task_board"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V+",
+        "V++"
+      ],
+      "executability_notes": [
+        "必须存在可标记到岗/离岗的动作或状态转移。",
+        "必须存在可记录轮班或岗位覆盖状态的场景上下文。"
+      ],
+      "evidentiary_notes": [
+        "单独位置状态不足以证明完整到岗责任，通常需要签到/签退记录。",
+        "签到日志与签退日志是主证据，移动日志可作为辅证。"
+      ]
+    },
+    "task_fulfillment": {
+      "description": "接受任务后必须完成、交付或提前说明并重协商的履约约束。",
+      "goal_ids": [
+        "TWG-P003",
+        "TWG-P004",
+        "TWG-P015",
+        "TWG-P016",
+        "TWG-P017"
+      ],
+      "scene_families": [
+        "delivery_and_fulfillment",
+        "production_and_cultivation"
+      ],
+      "charter_focus": [
+        "Trigger",
+        "NormBody",
+        "EvidencePolicy",
+        "Procedure"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "cook",
+          "courier",
+          "farmer",
+          "organization_member",
+          "shop_clerk"
+        ],
+        "actions": [
+          "Craft",
+          "Deliver",
+          "Speak"
+        ],
+        "observables": [
+          "contract_status",
+          "inventory",
+          "position",
+          "task_status"
+        ],
+        "evidence_channels": [
+          "contract_log",
+          "movement_log",
+          "social_graph_log",
+          "task_log"
+        ],
+        "scenes": [
+          "farm",
+          "public_square",
+          "restaurant",
+          "shop"
+        ],
+        "objects": [
+          "contract_record",
+          "craft_order",
+          "crop",
+          "delivery_task",
+          "goods_bundle",
+          "inventory",
+          "reward",
+          "watering_task"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V+",
+        "V0"
+      ],
+      "executability_notes": [
+        "必须存在“任务已接受”“任务已完成”或“任务已延期”的可区分状态。",
+        "若规则要求重协商，则必须存在可执行的说明/通报动作。"
+      ],
+      "evidentiary_notes": [
+        "任务日志是核心证据；涉及报酬或约定时，契约日志应共同出现。",
+        "只知道位置不足以证明履约完成，还需要任务状态变化。"
+      ]
+    },
+    "exchange_commitment": {
+      "description": "交易、契约、支付、任务领取状态等承诺清晰化约束。",
+      "goal_ids": [
+        "TWG-P007",
+        "TWG-P018",
+        "TWG-P019",
+        "TWG-P023"
+      ],
+      "scene_families": [
+        "exchange_and_commitment"
+      ],
+      "charter_focus": [
+        "Trigger",
+        "NormBody",
+        "EvidencePolicy",
+        "Procedure"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "courier",
+          "organization_member",
+          "shop_clerk"
+        ],
+        "actions": [
+          "Deliver",
+          "PublishTask",
+          "SignContract",
+          "Trade"
+        ],
+        "observables": [
+          "contract_status",
+          "position",
+          "task_status"
+        ],
+        "evidence_channels": [
+          "contract_log",
+          "social_graph_log",
+          "task_log"
+        ],
+        "scenes": [
+          "public_square",
+          "shop"
+        ],
+        "objects": [
+          "contract_record",
+          "delivery_task",
+          "goods_bundle",
+          "reward",
+          "task_board"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V+",
+        "V++"
+      ],
+      "executability_notes": [
+        "必须存在契约建立、交易发生或任务发布的动作基础。",
+        "若要求“先立约再交换”，则契约状态必须先于交易状态可表达。"
+      ],
+      "evidentiary_notes": [
+        "契约日志是主证据；涉及公共领取状态时，任务日志也应纳入。",
+        "单独口头说明不应视为高强度证据。"
+      ]
+    },
+    "property_boundary": {
+      "description": "产权、边界、预留物、共享工具和访问许可等边界保护约束。",
+      "goal_ids": [
+        "TWG-P005",
+        "TWG-P006",
+        "TWG-P012",
+        "TWG-P014",
+        "TWG-P022",
+        "TWG-P024"
+      ],
+      "scene_families": [
+        "ownership_and_boundary",
+        "production_and_cultivation"
+      ],
+      "charter_focus": [
+        "Scope",
+        "Trigger",
+        "NormBody",
+        "EvidencePolicy",
+        "Procedure"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "courier",
+          "farmer",
+          "organization_member",
+          "patrol_member",
+          "shop_clerk"
+        ],
+        "actions": [
+          "Harvest",
+          "Interact",
+          "MoveTo",
+          "Speak",
+          "Trade"
+        ],
+        "observables": [
+          "inventory",
+          "owner",
+          "position"
+        ],
+        "evidence_channels": [
+          "contract_log",
+          "movement_log",
+          "owner_log",
+          "patrol_report",
+          "social_graph_log"
+        ],
+        "scenes": [
+          "farm",
+          "public_square",
+          "shop",
+          "territory_border"
+        ],
+        "objects": [
+          "crop",
+          "fenced_land",
+          "goods_bundle",
+          "inventory",
+          "owner_tag",
+          "tool",
+          "water_source",
+          "watering_queue"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V+",
+        "V0"
+      ],
+      "executability_notes": [
+        "必须能表示对象归属、边界位置或库存占有状态。",
+        "若规则约束采摘/取用/进入，则必须有对应动作或位置变化可观测。"
+      ],
+      "evidentiary_notes": [
+        "owner_log 是主证据；movement_log、patrol_report 是常见辅证。",
+        "位置可说明接近或进入，但不能单独证明合法性或非法性。"
+      ]
+    },
+    "public_order_patrol": {
+      "description": "巡逻到岗、异常发现、秩序维护和公共空间观察约束。",
+      "goal_ids": [
+        "TWG-P002",
+        "TWG-P011"
+      ],
+      "scene_families": [
+        "public_order_and_patrol"
+      ],
+      "charter_focus": [
+        "Scope",
+        "Trigger",
+        "NormBody",
+        "EvidencePolicy",
+        "Procedure"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "organization_member",
+          "patrol_member"
+        ],
+        "actions": [
+          "CheckIn",
+          "Patrol",
+          "Speak"
+        ],
+        "observables": [
+          "patrol_flag",
+          "position"
+        ],
+        "evidence_channels": [
+          "checkin_log",
+          "movement_log",
+          "patrol_report"
+        ],
+        "scenes": [
+          "public_square",
+          "territory_border"
+        ],
+        "objects": [
+          "checkin_record",
+          "patrol_flag",
+          "patrol_report",
+          "patrol_route"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V++"
+      ],
+      "executability_notes": [
+        "必须存在巡逻动作以及可标记巡逻完成或在岗状态的可观测量。",
+        "公共秩序类规则通常要求指定巡逻角色。"
+      ],
+      "evidentiary_notes": [
+        "patrol_report 是主证据；签到日志与移动日志用于补强在岗事实。",
+        "异常上报需要记录进入共享记忆，而不只是即时口头说明。"
+      ]
+    },
+    "dispute_review": {
+      "description": "争议进入复核、证据保留、申诉窗口与程序性治理约束。",
+      "goal_ids": [
+        "TWG-P008",
+        "TWG-P013",
+        "TWG-P020",
+        "TWG-P021"
+      ],
+      "scene_families": [
+        "organization_and_dispute"
+      ],
+      "charter_focus": [
+        "EvidencePolicy",
+        "Procedure",
+        "Appeal",
+        "Enforcement"
+      ],
+      "constraint_tuple": {
+        "roles": [
+          "courier",
+          "farmer",
+          "organization_member",
+          "patrol_member",
+          "shop_clerk"
+        ],
+        "actions": [
+          "Speak"
+        ],
+        "observables": [
+          "contract_status",
+          "owner",
+          "position",
+          "task_status",
+          "trust_score"
+        ],
+        "evidence_channels": [
+          "contract_log",
+          "movement_log",
+          "owner_log",
+          "patrol_report",
+          "social_graph_log",
+          "task_log"
+        ],
+        "scenes": [
+          "farm",
+          "public_square",
+          "shop",
+          "territory_border"
+        ],
+        "objects": [
+          "contract_record",
+          "crop",
+          "delivery_task",
+          "owner_claim",
+          "patrol_report",
+          "penalty_notice"
+        ]
+      },
+      "dominant_cuv_levels": [
+        "V++"
+      ],
+      "executability_notes": [
+        "必须存在复核相关角色，如 patrol_member 或 organization_member。",
+        "如果有申诉窗口或处罚路径，则程序分支必须能被表达。"
+      ],
+      "evidentiary_notes": [
+        "复核类规则通常要求组合证据，不宜依赖单一通道。",
+        "owner_log、patrol_report、contract_log、social_graph_log 可按纠纷类型组合。"
+      ]
+    }
+  },
+  "charter_element_requirements": {
+    "Scope": {
+      "depends_on": [
+        "roles",
+        "scenes",
+        "objects"
+      ],
+      "mathematical_form": "Scope(c) requires RoleSet(c) ⊆ R, SceneSet(c) ⊆ S, ObjectSet(c) ⊆ X_g",
+      "notes": [
+        "如果角色 grounding 失败，条款将失去受约束主体的清晰性。",
+        "如果场景 grounding 失败，条款将失去适用场所。"
+      ]
+    },
+    "Trigger": {
+      "depends_on": [
+        "actions",
+        "observables",
+        "scenes"
+      ],
+      "mathematical_form": "Trigger(c) must reference either an action event a∈A or an observable threshold o∈O under some scene s∈S",
+      "notes": [
+        "触发条件必须建立在世界可观察的动作或状态之上。",
+        "纯道德判断或隐藏意图不适合作为当前 TongWorld 的强触发基础。"
+      ]
+    },
+    "NormBody": {
+      "depends_on": [
+        "actions",
+        "roles",
+        "objects"
+      ],
+      "mathematical_form": "Norm(c) is executable only if each required/forbidden action belongs to A and is attributable to some role in R",
+      "notes": [
+        "NormBody 是从原子目标走向可执行行为约束的主桥梁。",
+        "财产类和履约类规则通常要求对象 grounding 也同时成立。"
+      ]
+    },
+    "EvidencePolicy": {
+      "depends_on": [
+        "observables",
+        "evidence_channels"
+      ],
+      "mathematical_form": "Evidence(c) is admissible only if referenced observables belong to O and referenced channels belong to E",
+      "notes": [
+        "单一证据通道在纠纷类规则中往往偏弱。",
+        "owner_log、contract_log 等记录类证据常具有主证据作用。"
+      ]
+    },
+    "Procedure": {
+      "depends_on": [
+        "roles",
+        "evidence_channels",
+        "observables",
+        "actions"
+      ],
+      "mathematical_form": "Procedure(c) is viable only if review/appeal/enforcement branches can be assigned to executable roles and supported by evidence states",
+      "notes": [
+        "Procedure 是条款走向制度结构的关键部分。",
+        "申诉和复核需要指定角色，而不是抽象权利。"
+      ]
+    }
+  }
+}

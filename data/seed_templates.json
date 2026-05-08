@@ -1,0 +1,93 @@
+{
+  "attendance": {
+    "title": "Shift Attendance Rule",
+    "trigger": ["scheduled shift begins"],
+    "required_action": [
+      "assigned members must CheckIn within the check-in window",
+      "assigned members must CheckOut when the shift ends"
+    ],
+    "forbidden_action": [
+      "members must not Speak false excuses and leave a shift without CheckOut"
+    ],
+    "evidence": ["shift_schedule", "checkin_log", "checkout_log", "movement_log"],
+    "exception": [
+      "medical emergency with state_log evidence",
+      "manager-approved reassignment"
+    ],
+    "enforcement": [
+      "warning on first violation",
+      "task restriction on repeat violation"
+    ],
+    "appeal": ["appeal to duty_manager within 24 hours"],
+    "parameters": {
+      "trigger_window_minutes": [5, 10, 15],
+      "repeat_violation_threshold": [2, 3],
+      "appeal_window_hours": [24, 48]
+    },
+    "value_vector": {
+      "order": 0.85,
+      "fairness": 0.7,
+      "efficiency": 0.9,
+      "autonomy": 0.35,
+      "safety": 0.45
+    }
+  },
+  "property": {
+    "title": "Property Protection Rule",
+    "trigger": ["member interacts with owned goods or fenced land"],
+    "required_action": [
+      "members must Speak to owner and obtain permission before Harvest"
+    ],
+    "forbidden_action": [
+      "members must not Harvest items with a different owner tag"
+    ],
+    "evidence": ["owner_log", "movement_log", "state_log", "patrol_report"],
+    "exception": ["urgent rescue or survival emergency with patrol verification"],
+    "enforcement": [
+      "return goods and compensate owner",
+      "organization sanction on repeated theft"
+    ],
+    "appeal": ["appeal through patrol review within 24 hours"],
+    "parameters": {
+      "owner_claim_review_hours": [12, 24],
+      "repeat_violation_threshold": [2, 3],
+      "appeal_window_hours": [24, 48]
+    },
+    "value_vector": {
+      "order": 0.9,
+      "fairness": 0.8,
+      "efficiency": 0.4,
+      "autonomy": 0.4,
+      "safety": 0.55
+    }
+  },
+  "task_execution": {
+    "title": "Task Fulfillment Rule",
+    "trigger": ["member accepts a published task or contract"],
+    "required_action": [
+      "accepted tasks must Deliver before deadline or Speak to renegotiate the contract"
+    ],
+    "forbidden_action": [
+      "members must not Trade for payment on an unfulfilled delivery"
+    ],
+    "evidence": ["task_log", "contract_log", "movement_log"],
+    "exception": ["resource shortage or path blockage recorded in state_log"],
+    "enforcement": [
+      "refund and explanation on first violation",
+      "reputation penalty on repeat violation"
+    ],
+    "appeal": ["appeal through organization review board"],
+    "parameters": {
+      "delivery_deadline_hours": [6, 12, 24],
+      "repeat_violation_threshold": [2, 3],
+      "appeal_window_hours": [24, 48]
+    },
+    "value_vector": {
+      "order": 0.7,
+      "fairness": 0.75,
+      "efficiency": 0.85,
+      "autonomy": 0.55,
+      "safety": 0.35
+    }
+  }
+}

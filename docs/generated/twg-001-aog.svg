@@ -1,0 +1,418 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1520" viewBox="0 0 1900 1520" role="img" aria-labelledby="title desc">
+<title id="title">TongWorld TWG-001 Attendance AOG</title>
+<desc id="desc">A layered And-Or Graph diagram for the attendance charter clause.</desc>
+<style>
+  .title { font: 700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #111827; }
+  .subtitle { font: 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #6b7280; }
+  .container-title { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #111827; }
+  .container-sub { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #6b7280; }
+  .node-title { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111827; }
+  .node-label { font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #111827; }
+  .node-zh { font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #6b7280; }
+  .edge { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+  .edge-param { stroke: #a855f7; stroke-width: 1.8; fill: none; stroke-dasharray: 4 4; }
+  .legend { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #111827; }
+</style>
+<rect x="0" y="0" width="1900" height="1520" fill="#ffffff"/>
+<text x="40" y="44" class="title">TWG-001 Attendance Charter AOG / 出勤章程 And-Or 图</text>
+<text x="40" y="72" class="subtitle">阅读方式：AND = 子节点都要成立；OR = 分支选择；TERM = 真实章程内容；紫色虚线 = 参数绑定</text>
+
+<rect x="40" y="96" width="72" height="26" rx="8" fill="#fff4cf" stroke="#9a6700"/>
+<text x="76" y="114" text-anchor="middle" class="legend">ROOT</text>
+<rect x="152" y="96" width="72" height="26" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+<text x="188" y="114" text-anchor="middle" class="legend">AND</text>
+<rect x="264" y="96" width="72" height="26" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+<text x="300" y="114" text-anchor="middle" class="legend">OR</text>
+<rect x="376" y="96" width="72" height="26" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<text x="412" y="114" text-anchor="middle" class="legend">TERM</text>
+<rect x="488" y="96" width="72" height="26" rx="8" fill="#f3e8ff" stroke="#9333ea"/>
+<text x="524" y="114" text-anchor="middle" class="legend">PARAM</text>
+<rect x="25" y="220" width="455" height="520" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="43" y="251" class="container-title">Scope / 适用范围</text>
+<text x="43" y="275" class="container-sub">谁、在哪里、涉及什么对象</text>
+<rect x="500" y="220" width="340" height="470" rx="18" fill="#fff7ed" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="518" y="251" class="container-title">Trigger / 触发条件</text>
+<text x="518" y="275" class="container-sub">班次开始时触发，并带触发窗口参数</text>
+<rect x="860" y="220" width="180" height="300" rx="18" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="878" y="251" class="container-title">Norm Body / 规范主体</text>
+<text x="878" y="275" class="container-sub">义务型规范：签到且签退</text>
+<rect x="1060" y="220" width="420" height="480" rx="18" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1078" y="251" class="container-title">Evidence Policy / 证据策略</text>
+<text x="1078" y="275" class="container-sub">多证据 AND：证据共同支持判断</text>
+<rect x="1390" y="220" width="485" height="830" rx="18" fill="#faf5ff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="1408" y="251" class="container-title">Procedure / 程序条款</text>
+<text x="1408" y="275" class="container-sub">例外、惩处、申诉三块都要存在</text>
+<path class="edge" d="M 950.0 85.0 C 950.0 101.5, 950.0 101.5, 950.0 118.0"/>
+<path class="edge" d="M 950.0 172.0 C 950.0 200.0, 235.0 200.0, 235.0 228.0"/>
+<path class="edge" d="M 950.0 172.0 C 950.0 200.0, 610.0 200.0, 610.0 228.0"/>
+<path class="edge" d="M 950.0 172.0 C 950.0 200.0, 950.0 200.0, 950.0 228.0"/>
+<path class="edge" d="M 950.0 172.0 C 950.0 200.0, 1260.0 200.0, 1260.0 228.0"/>
+<path class="edge" d="M 950.0 172.0 C 950.0 200.0, 1640.0 200.0, 1640.0 228.0"/>
+<path class="edge" d="M 235.0 282.0 C 235.0 297.5, 235.0 297.5, 235.0 313.0"/>
+<path class="edge" d="M 235.0 367.0 C 235.0 397.5, 100.0 397.5, 100.0 428.0"/>
+<path class="edge" d="M 100.0 482.0 C 100.0 512.0, 55.0 512.0, 55.0 542.0"/>
+<path class="edge" d="M 100.0 482.0 C 100.0 542.0, 100.0 542.0, 100.0 602.0"/>
+<path class="edge" d="M 100.0 482.0 C 100.0 572.0, 145.0 572.0, 145.0 662.0"/>
+<path class="edge" d="M 235.0 367.0 C 235.0 397.5, 235.0 397.5, 235.0 428.0"/>
+<path class="edge" d="M 235.0 482.0 C 235.0 512.0, 235.0 512.0, 235.0 542.0"/>
+<path class="edge" d="M 235.0 367.0 C 235.0 397.5, 390.0 397.5, 390.0 428.0"/>
+<path class="edge" d="M 390.0 482.0 C 390.0 512.0, 330.0 512.0, 330.0 542.0"/>
+<path class="edge" d="M 390.0 482.0 C 390.0 542.0, 390.0 542.0, 390.0 602.0"/>
+<path class="edge" d="M 390.0 482.0 C 390.0 572.0, 450.0 572.0, 450.0 662.0"/>
+<path class="edge" d="M 610.0 282.0 C 610.0 302.5, 610.0 302.5, 610.0 323.0"/>
+<path class="edge" d="M 610.0 377.0 C 610.0 407.0, 530.0 407.0, 530.0 437.0"/>
+<path class="edge" d="M 950.0 282.0 C 950.0 302.5, 950.0 302.5, 950.0 323.0"/>
+<path class="edge" d="M 950.0 377.0 C 950.0 407.0, 890.0 407.0, 890.0 437.0"/>
+<path class="edge" d="M 950.0 377.0 C 950.0 407.0, 1010.0 407.0, 1010.0 437.0"/>
+<path class="edge" d="M 1260.0 282.0 C 1260.0 302.5, 1260.0 302.5, 1260.0 323.0"/>
+<path class="edge" d="M 1260.0 377.0 C 1260.0 412.0, 1085.0 412.0, 1085.0 447.0"/>
+<path class="edge" d="M 1260.0 377.0 C 1260.0 454.5, 1175.0 454.5, 1175.0 532.0"/>
+<path class="edge" d="M 1260.0 377.0 C 1260.0 497.0, 1260.0 497.0, 1260.0 617.0"/>
+<path class="edge" d="M 1260.0 377.0 C 1260.0 454.5, 1350.0 454.5, 1350.0 532.0"/>
+<path class="edge" d="M 1260.0 377.0 C 1260.0 412.0, 1440.0 412.0, 1440.0 447.0"/>
+<path class="edge" d="M 1640.0 282.0 C 1640.0 297.5, 1640.0 297.5, 1640.0 313.0"/>
+<path class="edge" d="M 1640.0 367.0 C 1640.0 397.5, 1500.0 397.5, 1500.0 428.0"/>
+<path class="edge" d="M 1500.0 482.0 C 1500.0 497.5, 1500.0 497.5, 1500.0 513.0"/>
+<path class="edge" d="M 1500.0 567.0 C 1500.0 597.0, 1425.0 597.0, 1425.0 627.0"/>
+<path class="edge" d="M 1500.0 567.0 C 1500.0 637.0, 1575.0 637.0, 1575.0 707.0"/>
+<path class="edge" d="M 1640.0 367.0 C 1640.0 397.5, 1640.0 397.5, 1640.0 428.0"/>
+<path class="edge" d="M 1640.0 482.0 C 1640.0 497.5, 1640.0 497.5, 1640.0 513.0"/>
+<path class="edge" d="M 1640.0 567.0 C 1640.0 597.0, 1545.0 597.0, 1545.0 627.0"/>
+<path class="edge" d="M 1640.0 567.0 C 1640.0 637.0, 1735.0 637.0, 1735.0 707.0"/>
+<path class="edge" d="M 1640.0 367.0 C 1640.0 397.5, 1780.0 397.5, 1780.0 428.0"/>
+<path class="edge" d="M 1780.0 482.0 C 1780.0 497.5, 1780.0 497.5, 1780.0 513.0"/>
+<path class="edge" d="M 1780.0 567.0 C 1780.0 597.0, 1780.0 597.0, 1780.0 627.0"/>
+<path class="edge" d="M 610.0 377.0 C 610.0 405.0, 700.0 405.0, 700.0 433.0"/>
+<path class="edge-param" d="M 700.0 487.0 C 700.0 517.0, 615.0 517.0, 615.0 547.0"/>
+<path class="edge-param" d="M 700.0 487.0 C 700.0 547.0, 700.0 547.0, 700.0 607.0"/>
+<path class="edge-param" d="M 700.0 487.0 C 700.0 517.0, 785.0 517.0, 785.0 547.0"/>
+<path class="edge" d="M 1640.0 567.0 C 1640.0 692.5, 1640.0 692.5, 1640.0 818.0"/>
+<path class="edge-param" d="M 1640.0 872.0 C 1640.0 902.0, 1570.0 902.0, 1570.0 932.0"/>
+<path class="edge-param" d="M 1640.0 872.0 C 1640.0 902.0, 1710.0 902.0, 1710.0 932.0"/>
+<path class="edge" d="M 1780.0 567.0 C 1780.0 652.5, 1780.0 652.5, 1780.0 738.0"/>
+<path class="edge-param" d="M 1780.0 792.0 C 1780.0 822.0, 1715.0 822.0, 1715.0 852.0"/>
+<path class="edge-param" d="M 1780.0 792.0 C 1780.0 822.0, 1845.0 822.0, 1845.0 852.0"/>
+<g id="root_0">
+<rect x="855.0" y="25.0" width="190" height="60" rx="12" fill="#fff4cf" stroke="#9a6700" stroke-width="1.8"/>
+<text x="950" y="42.0" text-anchor="middle" class="node-title">ROOT · text_atom</text>
+<text x="950" y="54.0" text-anchor="middle" class="node-label">attendance</text>
+<text x="950" y="77.0" text-anchor="middle" class="node-zh">出勤条款</text>
+</g>
+<g id="and_0">
+<rect x="870.0" y="118.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="950" y="135.0" text-anchor="middle" class="node-title">AND · text_atom</text>
+<text x="950" y="144.0" text-anchor="middle" class="node-label">ClauseAND</text>
+<text x="950" y="164.0" text-anchor="middle" class="node-zh">完整条款 AND</text>
+</g>
+<g id="scope_0">
+<rect x="155.0" y="228.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="235" y="245.0" text-anchor="middle" class="node-title">AND · scope</text>
+<text x="235" y="254.0" text-anchor="middle" class="node-label">scope</text>
+<text x="235" y="274.0" text-anchor="middle" class="node-zh">适用范围</text>
+</g>
+<g id="trigger_0">
+<rect x="530.0" y="228.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="610" y="245.0" text-anchor="middle" class="node-title">OR/exclusive · trigger</text>
+<text x="610" y="254.0" text-anchor="middle" class="node-label">trigger</text>
+<text x="610" y="274.0" text-anchor="middle" class="node-zh">触发</text>
+</g>
+<g id="norm_body_0">
+<rect x="870.0" y="228.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="950" y="245.0" text-anchor="middle" class="node-title">OR/exclusive · norm_body</text>
+<text x="950" y="254.0" text-anchor="middle" class="node-label">norm_body</text>
+<text x="950" y="274.0" text-anchor="middle" class="node-zh">规范主体</text>
+</g>
+<g id="evidence_policy_0">
+<rect x="1180.0" y="228.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1260" y="245.0" text-anchor="middle" class="node-title">OR/exclusive · evidence_policy</text>
+<text x="1260" y="254.0" text-anchor="middle" class="node-label">evidence_policy</text>
+<text x="1260" y="274.0" text-anchor="middle" class="node-zh">证据策略</text>
+</g>
+<g id="procedure_0">
+<rect x="1560.0" y="228.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1640" y="245.0" text-anchor="middle" class="node-title">AND · procedure</text>
+<text x="1640" y="254.0" text-anchor="middle" class="node-label">procedure</text>
+<text x="1640" y="274.0" text-anchor="middle" class="node-zh">程序</text>
+</g>
+<g id="scope_and_0">
+<rect x="155.0" y="313.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="235" y="330.0" text-anchor="middle" class="node-title">AND · scope</text>
+<text x="235" y="339.0" text-anchor="middle" class="node-label">ScopeAND</text>
+<text x="235" y="359.0" text-anchor="middle" class="node-zh">范围 AND</text>
+</g>
+<g id="role_set_group_0">
+<rect x="20.0" y="428.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="100" y="445.0" text-anchor="middle" class="node-title">AND · role_set</text>
+<text x="100" y="454.0" text-anchor="middle" class="node-label">grounded roles</text>
+<text x="100" y="474.0" text-anchor="middle" class="node-zh">角色集合</text>
+</g>
+<g id="role_set_0">
+<rect x="-14.0" y="542.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="55" y="559.0" text-anchor="middle" class="node-title">TERM · role_set</text>
+<text x="55" y="564.0" text-anchor="middle" class="node-label">waiter</text>
+<text x="55" y="580.0" text-anchor="middle" class="node-zh">侍者</text>
+</g>
+<g id="role_set_1">
+<rect x="31.0" y="602.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="100" y="619.0" text-anchor="middle" class="node-title">TERM · role_set</text>
+<text x="100" y="624.0" text-anchor="middle" class="node-label">cook</text>
+<text x="100" y="640.0" text-anchor="middle" class="node-zh">厨人</text>
+</g>
+<g id="role_set_2">
+<rect x="76.0" y="662.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="145" y="679.0" text-anchor="middle" class="node-title">TERM · role_set</text>
+<text x="145" y="684.0" text-anchor="middle" class="node-label">duty_manager</text>
+<text x="145" y="700.0" text-anchor="middle" class="node-zh">值班主管</text>
+</g>
+<g id="scene_set_group_0">
+<rect x="155.0" y="428.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="235" y="445.0" text-anchor="middle" class="node-title">AND · scene_set</text>
+<text x="235" y="454.0" text-anchor="middle" class="node-label">grounded scenes</text>
+<text x="235" y="474.0" text-anchor="middle" class="node-zh">场景集合</text>
+</g>
+<g id="scene_set_0">
+<rect x="166.0" y="542.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="235" y="559.0" text-anchor="middle" class="node-title">TERM · scene_set</text>
+<text x="235" y="564.0" text-anchor="middle" class="node-label">restaurant</text>
+<text x="235" y="580.0" text-anchor="middle" class="node-zh">酒肆/餐厅</text>
+</g>
+<g id="object_set_group_0">
+<rect x="310.0" y="428.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="390" y="445.0" text-anchor="middle" class="node-title">AND · object_set</text>
+<text x="390" y="454.0" text-anchor="middle" class="node-label">object set from goal</text>
+<text x="390" y="474.0" text-anchor="middle" class="node-zh">对象集合</text>
+</g>
+<g id="object_set_0">
+<rect x="261.0" y="542.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="330" y="559.0" text-anchor="middle" class="node-title">TERM · object_set</text>
+<text x="330" y="564.0" text-anchor="middle" class="node-label">shift</text>
+<text x="330" y="580.0" text-anchor="middle" class="node-zh">班次</text>
+</g>
+<g id="object_set_1">
+<rect x="321.0" y="602.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="390" y="619.0" text-anchor="middle" class="node-title">TERM · object_set</text>
+<text x="390" y="624.0" text-anchor="middle" class="node-label">checkin_record</text>
+<text x="390" y="640.0" text-anchor="middle" class="node-zh">签到记录</text>
+</g>
+<g id="object_set_2">
+<rect x="381.0" y="662.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="450" y="679.0" text-anchor="middle" class="node-title">TERM · object_set</text>
+<text x="450" y="684.0" text-anchor="middle" class="node-label">checkout_record</text>
+<text x="450" y="700.0" text-anchor="middle" class="node-zh">签退记录</text>
+</g>
+<g id="event_trigger_0">
+<rect x="530.0" y="323.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="610" y="340.0" text-anchor="middle" class="node-title">AND/set · event_trigger</text>
+<text x="610" y="349.0" text-anchor="middle" class="node-label">template trigger</text>
+<text x="610" y="369.0" text-anchor="middle" class="node-zh">事件触发候选</text>
+</g>
+<g id="event_trigger_1">
+<rect x="461.0" y="437.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="530" y="454.0" text-anchor="middle" class="node-title">TERM · event_trigger</text>
+<text x="530" y="459.0" text-anchor="middle" class="node-label">scheduled shift begins</text>
+<text x="530" y="475.0" text-anchor="middle" class="node-zh">预定班次开始</text>
+</g>
+<g id="obligation_0">
+<rect x="870.0" y="323.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="950" y="340.0" text-anchor="middle" class="node-title">AND · obligation</text>
+<text x="950" y="343.0" text-anchor="middle" class="node-label">obligation norm from</text>
+<text x="950" y="357.0" text-anchor="middle" class="node-label">goal</text>
+<text x="950" y="369.0" text-anchor="middle" class="node-zh">义务规范</text>
+</g>
+<g id="required_action_0">
+<rect x="821.0" y="437.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="890" y="454.0" text-anchor="middle" class="node-title">TERM · required_action</text>
+<text x="890" y="459.0" text-anchor="middle" class="node-label">CheckIn</text>
+<text x="890" y="475.0" text-anchor="middle" class="node-zh">签到</text>
+</g>
+<g id="required_action_1">
+<rect x="941.0" y="437.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1010" y="454.0" text-anchor="middle" class="node-title">TERM · required_action</text>
+<text x="1010" y="459.0" text-anchor="middle" class="node-label">CheckOut</text>
+<text x="1010" y="475.0" text-anchor="middle" class="node-zh">签退</text>
+</g>
+<g id="multi_evidence_and_0">
+<rect x="1180.0" y="323.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1260" y="340.0" text-anchor="middle" class="node-title">AND · multi_evidence_and</text>
+<text x="1260" y="343.0" text-anchor="middle" class="node-label">hybrid world evidence</text>
+<text x="1260" y="357.0" text-anchor="middle" class="node-label">policy</text>
+<text x="1260" y="369.0" text-anchor="middle" class="node-zh">多证据合取策略</text>
+</g>
+<g id="evidence_atom_0">
+<rect x="1016.0" y="447.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1085" y="464.0" text-anchor="middle" class="node-title">TERM · evidence_atom</text>
+<text x="1085" y="469.0" text-anchor="middle" class="node-label">shift_schedule</text>
+<text x="1085" y="485.0" text-anchor="middle" class="node-zh">排班表</text>
+</g>
+<g id="evidence_atom_1">
+<rect x="1106.0" y="532.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1175" y="549.0" text-anchor="middle" class="node-title">TERM · evidence_atom</text>
+<text x="1175" y="554.0" text-anchor="middle" class="node-label">checkin_record</text>
+<text x="1175" y="570.0" text-anchor="middle" class="node-zh">签到记录</text>
+</g>
+<g id="evidence_atom_2">
+<rect x="1191.0" y="617.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1260" y="634.0" text-anchor="middle" class="node-title">TERM · evidence_atom</text>
+<text x="1260" y="639.0" text-anchor="middle" class="node-label">checkout_record</text>
+<text x="1260" y="655.0" text-anchor="middle" class="node-zh">签退记录</text>
+</g>
+<g id="evidence_atom_3">
+<rect x="1281.0" y="532.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1350" y="549.0" text-anchor="middle" class="node-title">TERM · evidence_atom</text>
+<text x="1350" y="554.0" text-anchor="middle" class="node-label">checkin_log</text>
+<text x="1350" y="570.0" text-anchor="middle" class="node-zh">签到日志</text>
+</g>
+<g id="evidence_atom_4">
+<rect x="1371.0" y="447.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1440" y="464.0" text-anchor="middle" class="node-title">TERM · evidence_atom</text>
+<text x="1440" y="469.0" text-anchor="middle" class="node-label">checkout_log</text>
+<text x="1440" y="485.0" text-anchor="middle" class="node-zh">签退日志</text>
+</g>
+<g id="procedure_and_0">
+<rect x="1560.0" y="313.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1640" y="330.0" text-anchor="middle" class="node-title">AND · procedure</text>
+<text x="1640" y="339.0" text-anchor="middle" class="node-label">ProcedureAND</text>
+<text x="1640" y="359.0" text-anchor="middle" class="node-zh">程序 AND</text>
+</g>
+<g id="exception_branch_0">
+<rect x="1420.0" y="428.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1500" y="445.0" text-anchor="middle" class="node-title">OR/set · exception_branch</text>
+<text x="1500" y="454.0" text-anchor="middle" class="node-label">exception_branch</text>
+<text x="1500" y="474.0" text-anchor="middle" class="node-zh">例外分支</text>
+</g>
+<g id="exception_group_0">
+<rect x="1420.0" y="513.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1500" y="530.0" text-anchor="middle" class="node-title">AND/set · exception</text>
+<text x="1500" y="539.0" text-anchor="middle" class="node-label">template exceptions</text>
+<text x="1500" y="559.0" text-anchor="middle" class="node-zh">例外集合</text>
+</g>
+<g id="exception_0">
+<rect x="1356.0" y="627.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1425" y="644.0" text-anchor="middle" class="node-title">TERM · exception</text>
+<text x="1425" y="643.0" text-anchor="middle" class="node-label">medical emergency with</text>
+<text x="1425" y="657.0" text-anchor="middle" class="node-label">state_log evidence</text>
+<text x="1425" y="665.0" text-anchor="middle" class="node-zh">医疗紧急 + 状态日志</text>
+</g>
+<g id="exception_1">
+<rect x="1506.0" y="707.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1575" y="724.0" text-anchor="middle" class="node-title">TERM · exception</text>
+<text x="1575" y="723.0" text-anchor="middle" class="node-label">manager-approved</text>
+<text x="1575" y="737.0" text-anchor="middle" class="node-label">reassignment</text>
+<text x="1575" y="745.0" text-anchor="middle" class="node-zh">主管批准调班</text>
+</g>
+<g id="enforcement_branch_0">
+<rect x="1560.0" y="428.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1640" y="445.0" text-anchor="middle" class="node-title">OR/set · enforcement_branch</text>
+<text x="1640" y="454.0" text-anchor="middle" class="node-label">enforcement_branch</text>
+<text x="1640" y="474.0" text-anchor="middle" class="node-zh">惩处分支</text>
+</g>
+<g id="enforcement_group_0">
+<rect x="1560.0" y="513.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1640" y="530.0" text-anchor="middle" class="node-title">AND/set · enforcement</text>
+<text x="1640" y="539.0" text-anchor="middle" class="node-label">template enforcement</text>
+<text x="1640" y="559.0" text-anchor="middle" class="node-zh">惩处集合</text>
+</g>
+<g id="enforcement_0">
+<rect x="1476.0" y="627.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1545" y="644.0" text-anchor="middle" class="node-title">TERM · enforcement</text>
+<text x="1545" y="643.0" text-anchor="middle" class="node-label">warning on first</text>
+<text x="1545" y="657.0" text-anchor="middle" class="node-label">violation</text>
+<text x="1545" y="665.0" text-anchor="middle" class="node-zh">首次违规警告</text>
+</g>
+<g id="enforcement_1">
+<rect x="1666.0" y="707.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1735" y="724.0" text-anchor="middle" class="node-title">TERM · enforcement</text>
+<text x="1735" y="723.0" text-anchor="middle" class="node-label">task restriction on</text>
+<text x="1735" y="737.0" text-anchor="middle" class="node-label">repeat violation</text>
+<text x="1735" y="745.0" text-anchor="middle" class="node-zh">重复违规限制任务</text>
+</g>
+<g id="appeal_branch_0">
+<rect x="1700.0" y="428.0" width="160" height="54" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1780" y="445.0" text-anchor="middle" class="node-title">OR/set · appeal_branch</text>
+<text x="1780" y="454.0" text-anchor="middle" class="node-label">appeal_branch</text>
+<text x="1780" y="474.0" text-anchor="middle" class="node-zh">申诉分支</text>
+</g>
+<g id="appeal_group_0">
+<rect x="1700.0" y="513.0" width="160" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1780" y="530.0" text-anchor="middle" class="node-title">AND/set · appeal</text>
+<text x="1780" y="539.0" text-anchor="middle" class="node-label">template appeals</text>
+<text x="1780" y="559.0" text-anchor="middle" class="node-zh">申诉集合</text>
+</g>
+<g id="appeal_0">
+<rect x="1711.0" y="627.0" width="138" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+<text x="1780" y="644.0" text-anchor="middle" class="node-title">TERM · appeal</text>
+<text x="1780" y="643.0" text-anchor="middle" class="node-label">appeal to duty_manager</text>
+<text x="1780" y="657.0" text-anchor="middle" class="node-label">within 24 hours</text>
+<text x="1780" y="665.0" text-anchor="middle" class="node-zh">24 小时内向值班主管申诉</text>
+</g>
+<g id="trigger_parameter_branch_0">
+<rect x="615.0" y="433.0" width="170" height="54" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="700" y="450.0" text-anchor="middle" class="node-title">PARAM/exclusive · trigger_parameter</text>
+<text x="700" y="459.0" text-anchor="middle" class="node-label">trigger_window_minutes</text>
+<text x="700" y="479.0" text-anchor="middle" class="node-zh">触发窗口参数</text>
+</g>
+<g id="parameter_0">
+<rect x="546.0" y="547.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="615" y="564.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="615" y="569.0" text-anchor="middle" class="node-label">trigger_window_minutes=5</text>
+<text x="615" y="585.0" text-anchor="middle" class="node-zh">5 分钟</text>
+</g>
+<g id="parameter_1">
+<rect x="631.0" y="607.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="700" y="624.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="700" y="629.0" text-anchor="middle" class="node-label">trigger_window_minutes=10</text>
+<text x="700" y="645.0" text-anchor="middle" class="node-zh">10 分钟</text>
+</g>
+<g id="parameter_2">
+<rect x="716.0" y="547.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="785" y="564.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="785" y="569.0" text-anchor="middle" class="node-label">trigger_window_minutes=15</text>
+<text x="785" y="585.0" text-anchor="middle" class="node-zh">15 分钟</text>
+</g>
+<g id="enforcement_parameter_branch_0">
+<rect x="1555.0" y="818.0" width="170" height="54" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1640" y="835.0" text-anchor="middle" class="node-title">PARAM/exclusive · enforcement_parameter</text>
+<text x="1640" y="844.0" text-anchor="middle" class="node-label">repeat_violation_threshold</text>
+<text x="1640" y="864.0" text-anchor="middle" class="node-zh">重复违规阈值</text>
+</g>
+<g id="parameter_3">
+<rect x="1501.0" y="932.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1570" y="949.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="1570" y="954.0" text-anchor="middle" class="node-label">repeat_violation_threshold=2</text>
+<text x="1570" y="970.0" text-anchor="middle" class="node-zh">2 次</text>
+</g>
+<g id="parameter_4">
+<rect x="1641.0" y="932.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1710" y="949.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="1710" y="954.0" text-anchor="middle" class="node-label">repeat_violation_threshold=3</text>
+<text x="1710" y="970.0" text-anchor="middle" class="node-zh">3 次</text>
+</g>
+<g id="appeal_parameter_branch_0">
+<rect x="1695.0" y="738.0" width="170" height="54" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1780" y="755.0" text-anchor="middle" class="node-title">PARAM/exclusive · appeal_parameter</text>
+<text x="1780" y="764.0" text-anchor="middle" class="node-label">appeal_window_hours</text>
+<text x="1780" y="784.0" text-anchor="middle" class="node-zh">申诉窗口参数</text>
+</g>
+<g id="parameter_5">
+<rect x="1646.0" y="852.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1715" y="869.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="1715" y="874.0" text-anchor="middle" class="node-label">appeal_window_hours=24</text>
+<text x="1715" y="890.0" text-anchor="middle" class="node-zh">24 小时</text>
+</g>
+<g id="parameter_6">
+<rect x="1776.0" y="852.0" width="138" height="46" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+<text x="1845" y="869.0" text-anchor="middle" class="node-title">PARAM · parameter</text>
+<text x="1845" y="874.0" text-anchor="middle" class="node-label">appeal_window_hours=48</text>
+<text x="1845" y="890.0" text-anchor="middle" class="node-zh">48 小时</text>
+</g>
+
+<rect x="40" y="1100" width="1820" height="355" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="70" y="1140" class="container-title">这张图对应的制度读法</text>
+<text x="70" y="1172" class="subtitle">1. Scope：本条适用于 waiter / cook / duty_manager，在 restaurant 场景中，围绕 shift、checkin_record、checkout_record 生效。</text>
+<text x="70" y="1202" class="subtitle">2. Trigger：当 scheduled shift begins 时触发；trigger_window_minutes 是可搜索参数，当前参数表记录为 15。</text>
+<text x="70" y="1232" class="subtitle">3. Norm：义务节点是 AND，因此 CheckIn 和 CheckOut 都必须做，不是二选一。</text>
+<text x="70" y="1262" class="subtitle">4. Evidence：multi_evidence_and 是 AND，表示排班、签到/签退记录、签到/签退日志共同支持合规判断。</text>
+<text x="70" y="1292" class="subtitle">5. Procedure：例外、惩处、申诉三类程序都存在；惩处阈值和申诉窗口是参数分支。</text>
+<text x="70" y="1342" class="container-title">当前参数表 theta</text>
+<text x="70" y="1374" class="subtitle">trigger_window_minutes = 15 · repeat_violation_threshold = 3 · appeal_window_hours = 48</text>
+</svg>

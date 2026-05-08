@@ -1,0 +1,66 @@
+{
+  "roles": [
+    "waiter",
+    "cook",
+    "duty_manager",
+    "farmer",
+    "courier",
+    "patrol_member",
+    "shop_clerk",
+    "organization_member"
+  ],
+  "actions": [
+    "MoveTo",
+    "Interact",
+    "Craft",
+    "Speak",
+    "Patrol",
+    "Trade",
+    "SignContract",
+    "PublishTask",
+    "CheckIn",
+    "CheckOut",
+    "Harvest",
+    "Deliver"
+  ],
+  "observables": [
+    "hp",
+    "fatigue",
+    "thirst",
+    "position",
+    "inventory",
+    "owner",
+    "task_status",
+    "trust_score",
+    "reputation",
+    "contract_status",
+    "shift_schedule",
+    "checkin_record",
+    "checkout_record",
+    "patrol_flag"
+  ],
+  "evidence_channels": [
+    "movement_log",
+    "state_log",
+    "owner_log",
+    "task_log",
+    "contract_log",
+    "checkin_log",
+    "checkout_log",
+    "patrol_report",
+    "social_graph_log"
+  ],
+  "scenes": [
+    "restaurant",
+    "farm",
+    "shop",
+    "public_square",
+    "territory_border"
+  ],
+  "organization_types": [
+    "restaurant_org",
+    "farm_org",
+    "patrol_org",
+    "trade_org"
+  ]
+}
